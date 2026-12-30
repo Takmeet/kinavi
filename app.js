@@ -55,13 +55,19 @@
     return Y - (counting === 'total' ? n.lineage.start : n.countFrom) + 1;
   }
 
+  // 留年の上限。函館高専学則第14条: 在学できる期間は10年（休学期間を含めない）→ 卒業は最長で入学の10年後
+  var MAX_EXTRA = 5;
+  // 卒業年（3月に卒業する年）。extra = 留年の年数
+  function gradYear(Y, extra) { return Y + 5 + (extra || 0); }
+
   // ある年のできごとを、入学年 Y の人から見てどう呼ぶか
-  function relLabel(Y, year) {
-    var g = year - Y + 1;
+  function relLabel(Y, year, extra) {
+    var g = year - Y + 1, G = gradYear(Y, extra);
     if (year < Y) return '入学の' + (Y - year) + '年前';
-    if (g >= 1 && g <= 5) return g + '年生のとき';
-    if (year === Y + 5) return '卒業した年の4月';
-    return '卒業の' + (year - Y - 5) + '年後';
+    if (g >= 1 && g <= 5 && !extra) return g + '年生のとき';
+    if (year < G) return '在学' + g + '年目';
+    if (year === G) return '卒業した年の4月';
+    return '卒業の' + (year - G) + '年後';
   }
 
   /* ---------- 状態 ---------- */
@@ -73,12 +79,14 @@
     value: NaN,       // 開いたときは空。#… 付きで開いたときだけ入る
     month: 0,         // 生まれ年・年齢モードの早生まれ/遅生まれ。0 = 未入力, 'early', 'late'
     counting: 'reset', // 期の数え方。'reset' = 学科名が変わるたびに1期から（通算モードは廃止、値は固定）
+    extra: 0,          // 留年の年数（0〜MAX_EXTRA）。卒業年と在学期間がその分あとにずれる
     pSchool: 'hakodate', // 比べる相手の高専
     pSlug: 'kikai',    // 比べる相手の学科
     pCourse: '',       // 相手のコース（統合学科のとき）
     pMode: 'ki',       // 相手の入力の種類（自分と同じ5通り）
     pValue: NaN,
-    pMonth: 0
+    pMonth: 0,
+    pExtra: 0          // 相手の留年の年数
   };
 
   function school() { return prepare(SCHOOLS[state.school]); }
@@ -135,15 +143,15 @@
     return ty + (afterApr1 ? 16 : 15) - Y;
   }
   // 入力から入学年を求める（候補つき）
-  function entryInfoFor(mode, v, month, n) {
+  function entryInfoFor(mode, v, month, n, extra) {
     if (!isFinite(v)) return null;
     if (mode === 'entry') return { Y: v, alt: null, note: null };
-    if (mode === 'grad') return { Y: v - 5, alt: null, note: null };
+    if (mode === 'grad') return { Y: v - 5 - (extra || 0), alt: null, note: null };
     if (mode === 'birth') return entryFromBirth(v, month);
     if (mode === 'age') return entryFromAge(v, month);
     return { Y: n.countFrom + v - 1, alt: null, note: null };
   }
-  function entryInfo() { return entryInfoFor(state.mode, state.value, state.month, selectedName()); }
+  function entryInfo() { return entryInfoFor(state.mode, state.value, state.month, selectedName(), state.extra); }
   function partnerName() { var ps = partnerSchool(); return ps.bySlug[state.pSlug] || ps.lineages[0].names[0]; }
   function partnerCourse() {
     var L = partnerName().lineage;
@@ -151,7 +159,7 @@
     for (var i = 0; i < L.courses.length; i++) if (L.courses[i].slug === state.pCourse) return L.courses[i];
     return null;
   }
-  function partnerInfo() { return entryInfoFor(state.pMode, state.pValue, state.pMonth, partnerName()); }
+  function partnerInfo() { return entryInfoFor(state.pMode, state.pValue, state.pMonth, partnerName(), state.pExtra); }
   function entryYear() { var i = entryInfo(); return i ? i.Y : null; }
 
   // 入学年 Y の人の今の年齢の幅 [若い, 年上]
@@ -306,10 +314,21 @@
     sel.value = born ? String(born) : '0';
   }
   function readBorn(v) { return (v === 'early' || v === 'late') ? v : 0; }
+  function buildExtraSelect() { fillExtraSelect($('extra'), state.extra); fillExtraSelect($('p-extra'), state.pExtra); }
+  function fillExtraSelect(sel, cur) {
+    sel.innerHTML = '';
+    for (var i = 0; i <= MAX_EXTRA; i++) {
+      var o = document.createElement('option');
+      o.value = String(i); o.textContent = i === 0 ? 'なし' : i + '年';
+      sel.appendChild(o);
+    }
+    sel.value = String(cur || 0);
+  }
+  function readExtra(v) { var n = parseInt(v, 10); return (n >= 1 && n <= MAX_EXTRA) ? n : 0; }
 
-  function applyModeToInput() { applyInputUI('', state.mode, state.value, school(), ''); }
-  function applyPartnerInput() { applyInputUI('p-', state.pMode, state.pValue, partnerSchool(), '相手の'); }
-  function applyInputUI(pre, mode, value, s, who) {
+  function applyModeToInput() { applyInputUI('', state.mode, state.value, school(), '', state.extra); }
+  function applyPartnerInput() { applyInputUI('p-', state.pMode, state.pValue, partnerSchool(), '相手の', state.pExtra); }
+  function applyInputUI(pre, mode, value, s, who, extra) {
     var input = $(pre + 'value');
     var showMonth = false;
     if (mode === 'ki') {
@@ -323,7 +342,7 @@
     } else if (mode === 'grad') {
       $(pre + 'value-label').textContent = who + '卒業年（西暦）';
       $(pre + 'value-unit').textContent = '年3月卒業';
-      input.min = s.founded + 5; input.max = CURRENT_ENTRY_YEAR + 6;
+      input.min = s.founded + 5; input.max = CURRENT_ENTRY_YEAR + 6 + (extra || 0);
     } else if (mode === 'birth') {
       $(pre + 'value-label').textContent = who + '生まれた年（西暦）';
       $(pre + 'value-unit').textContent = '年';
@@ -403,10 +422,10 @@
     });
     return out.sort(function (a, b) { return a.sortKey - b.sortKey; });
   }
-  // 在学期間（Y年4月〜Y+5年3月）に在任した校長。from/to は "YYYY-MM"
+  // 在学期間（Y年4月〜卒業年3月）に在任した校長。from/to は "YYYY-MM"
   function principalsDuring(Y) {
     var s = school();
-    var start = Y * 12 + 3, end = (Y + 5) * 12 + 2; // 月を通し番号に（4月=3）
+    var start = Y * 12 + 3, end = gradYear(Y, state.extra) * 12 + 2; // 月を通し番号に（4月=3）
     function ym(str) { var a = str.split('-'); return parseInt(a[0], 10) * 12 + (parseInt(a[1], 10) - 1); }
     return (s.principals || []).filter(function (p) {
       var a = ym(p.from), b = p.to ? ym(p.to) : Infinity;
@@ -450,19 +469,22 @@
         }
       }
     }
+    var G = gradYear(Y, state.extra);
     out.entry = yearJa(Y) + '4月入学';
-    out.grad = yearJa(Y + 5) + '3月卒業';
+    out.grad = yearJa(G) + '3月卒業';
     if (Y >= s.founded) out.chips.push(s.short + 'の第' + (Y - s.founded + 1) + '回入学生');
     // 本人によって変わるものだけ（開校年・校訓は全員共通なので出さない）
     out.school = [];
     var pr = principalsDuring(Y);
     if (pr.length) out.school.push('在学中の校長: ' + pr.join('、'));
-    if (Y + 5 <= CURRENT_ENTRY_YEAR) {
-      var ago = CURRENT_ENTRY_YEAR - (Y + 5);
-      out.chips.push(ago === 0 ? (Y + 5) + '年3月に卒業したばかり' : '卒業から' + ago + '年');
+    if (G <= CURRENT_ENTRY_YEAR) {
+      var ago = CURRENT_ENTRY_YEAR - G;
+      out.chips.push(ago === 0 ? G + '年3月に卒業したばかり' : '卒業から' + ago + '年');
     } else if (Y <= CURRENT_ENTRY_YEAR) {
-      out.chips.push('在学中（' + (CURRENT_ENTRY_YEAR - Y + 1) + '年生）');
+      var nth = CURRENT_ENTRY_YEAR - Y + 1;
+      out.chips.push(state.extra ? '在学中（' + nth + '年目）' : '在学中（' + nth + '年生）');
     }
+    if (state.extra) out.chips.push('留年' + state.extra + '年');
     if (Y > CURRENT_ENTRY_YEAR) out.chips.push('まだ先の入学年です（参考値）');
     else {
       var ar = ageRange(Y);
@@ -513,7 +535,8 @@
   function renderTimeline(Y) {
     var s = school();
     var x0 = s.founded - 1;
-    var x1 = Math.max(CURRENT_ENTRY_YEAR, Y + 5) + 2;
+    var G = gradYear(Y, state.extra);
+    var x1 = Math.max(CURRENT_ENTRY_YEAR, G) + 2;
     var W = 960, padL = 12, padR = 12, rowH = 42, top = 30, axisH = 44;
     var rows = s.lineages.length;
     var H = top + rows * rowH + axisH;
@@ -521,10 +544,10 @@
     var out = [];
     out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学科の変遷と在学期間の年表">');
     // 在学期間の帯
-    var bx = px(Y), bw = px(Y + 5) - bx;
+    var bx = px(Y), bw = px(G) - bx;
     out.push('<rect x="' + bx + '" y="' + (top - 18) + '" width="' + bw + '" height="' + (rows * rowH + 18) + '" style="fill:var(--glow-soft)"/>');
     out.push('<rect x="' + bx + '" y="' + (top - 18) + '" width="' + bw + '" height="' + (rows * rowH + 18) + '" style="fill:none;stroke:var(--glow);stroke-width:1.5"/>');
-    out.push('<text x="' + (bx + bw / 2) + '" y="' + (top - 6) + '" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--ink)">在学 ' + Y + '–' + (Y + 5) + '</text>');
+    out.push('<text x="' + (bx + bw / 2) + '" y="' + (top - 6) + '" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--ink)">在学 ' + Y + '–' + G + '</text>');
     // 十年ごとの目盛
     var yr;
     for (yr = Math.ceil(x0 / 10) * 10; yr <= x1; yr += 10) {
@@ -655,9 +678,10 @@
     var s = school();
     lastEventsY = Y;
     var items = allEventItems();
+    var G = gradYear(Y, state.extra);
     // 創立○周年
-    for (var k = 10; s.founded + k <= Y + 5; k += 10) items.push({ year: s.founded + k, fy: s.founded + k, text: s.short + ' 創立' + k + '周年', scope: SCHOOL_SCOPE });
-    items = items.filter(function (e) { return e.fy >= Y && e.fy <= Y + 4; });
+    for (var k = 10; s.founded + k <= G; k += 10) items.push({ year: s.founded + k, fy: s.founded + k, text: s.short + ' 創立' + k + '周年', scope: SCHOOL_SCOPE });
+    items = items.filter(function (e) { return e.fy >= Y && e.fy < G; });
     var counts = {};
     items = items.filter(function (e) { return scopeOrder().indexOf(e.scope) >= 0; });
     items.forEach(function (e) { counts[e.scope] = (counts[e.scope] || 0) + 1; });
@@ -674,7 +698,7 @@
       }).join('');
     }
     if (!items.length) {
-      $('events').innerHTML = '<p class="empty">在学中（' + Y + '年4月〜' + (Y + 5) + '年3月）の「' + esc(sel.join('・')) + '」のできごとは記録していません。</p>';
+      $('events').innerHTML = '<p class="empty">在学中（' + Y + '年4月〜' + G + '年3月）の「' + esc(sel.join('・')) + '」のできごとは記録していません。</p>';
       return;
     }
     // 学年ごとにまとめる。見出しに年度と学年、各行は月・種類・本文
@@ -685,7 +709,7 @@
       g.items.push(e);
     });
     $('events').innerHTML = groups.map(function (g) {
-      var head = '<h3><span class="rel">' + esc(relLabel(Y, g.fy)) + '</span><span class="fy">' + g.fy + '年度（' + esc(warekiFY(g.fy)) + '）</span></h3>';
+      var head = '<h3><span class="rel">' + esc(relLabel(Y, g.fy, state.extra)) + '</span><span class="fy">' + g.fy + '年度（' + esc(warekiFY(g.fy)) + '）</span></h3>';
       var rows = g.items.map(function (e) {
         var marks = (e.source ? ' <a class="src" href="' + esc(e.source) + '" target="_blank" rel="noopener">出典</a>' : '') +
           (e.verified === false ? ' <span class="tag">未確認</span>' : '');
@@ -712,7 +736,7 @@
   // 在学中の全国大会は第何回か
   function contestLines(Y) {
     return (COMMON.contests || []).map(function (c) {
-      var a = Math.max(c.first, Y), b = Y + 4;
+      var a = Math.max(c.first, Y), b = gradYear(Y, state.extra) - 1;
       var line = { name: c.name, full: c.full, cls: '' };
       if (c.first > b) {
         line.cls = 'none';
@@ -747,7 +771,7 @@
     }
     var PY = pinfo.Y;
     var pActive = PY >= pn.from && (pn.to === null || PY <= pn.to);
-    fillHint($('p-hint'), pinfo, pn, state.pMode, function (altY) {
+    fillHint($('p-hint'), pinfo, pn, state.pMode, state.pExtra, function (altY) {
       state.pMode = 'entry'; state.pValue = altY;
       $('p-mode-entry').checked = true;
       applyPartnerInput(); render();
@@ -764,6 +788,9 @@
     var yourL = you.lineage;
     var yourKi = (Y >= you.from && (you.to === null || Y <= you.to)) ? kiFor(you, Y, state.counting) : null;
     var diff = PY - Y; // マイナス: 相手が先輩
+    var G = gradYear(Y, state.extra), PG = gradYear(PY, state.pExtra);
+    // 在学が重なる年数（Y年度〜G-1年度 と PY年度〜PG-1年度）
+    var overlap = Math.min(G, PG) - Math.max(Y, PY);
     var rel, relSub;
     if (diff === 0) { rel = '同期'; relSub = '同じ年に入学'; }
     else if (diff < 0) { rel = (-diff) + '年先輩'; relSub = '相手が先に入学'; }
@@ -772,12 +799,18 @@
     var facts = [];
     var ad = Math.abs(diff);
     if (diff === 0) {
-      if (!cross) facts.push('入学式も卒業式も同じ日です。');
-    } else if (ad <= 4) {
-      if (diff < 0) facts.push('あなたが1年生のとき、相手は' + (1 - diff) + '年生でした（在学が' + (5 - ad) + '年重なっています）。');
-      else facts.push('相手が1年生のとき、あなたは' + (1 + diff) + '年生でした（在学が' + (5 - ad) + '年重なっています）。');
-    } else if (ad === 5) {
-      facts.push(diff < 0 ? '相手が卒業した年の4月にあなたが入学。入れ違いです。' : 'あなたが卒業した年の4月に相手が入学。入れ違いです。');
+      if (!cross) facts.push(G === PG ? '入学式も卒業式も同じ日です。' : '入学式は同じ日です。');
+    } else if (overlap >= 1) {
+      if (!state.extra && !state.pExtra) {
+        if (diff < 0) facts.push('あなたが1年生のとき、相手は' + (1 - diff) + '年生でした（在学が' + overlap + '年重なっています）。');
+        else facts.push('相手が1年生のとき、あなたは' + (1 + diff) + '年生でした（在学が' + overlap + '年重なっています）。');
+      } else {
+        facts.push('在学が' + overlap + '年重なっています。');
+      }
+    } else if (diff < 0 && PG === Y) {
+      facts.push('相手が卒業した年の4月にあなたが入学。入れ違いです。');
+    } else if (diff > 0 && G === PY) {
+      facts.push('あなたが卒業した年の4月に相手が入学。入れ違いです。');
     }
     // 在学が重ならず入れ違いでもない場合は「○年後輩/先輩」だけで十分（卒業からの年数は出さない）
     if (cross) {
@@ -801,12 +834,12 @@
       '<div class="cmp-person you"><span class="who">あなた</span>' +
         '<p class="name">' + (cross ? esc(s.short) + ' ' : '') + esc(you.name) + (yourKi !== null ? ' <span class="ki"><span class="k">' + yourKi + '</span>期</span>' : '') + '</p>' +
         (yc ? '<span class="course">' + esc(yc.name) + '</span>' : '') +
-        '<p class="meta">' + Y + '年（' + wareki(Y) + '）入学・' + (Y + 5) + '年卒業</p></div>' +
+        '<p class="meta">' + Y + '年（' + wareki(Y) + '）入学・' + G + '年卒業</p></div>' +
       '<div class="cmp-rel">' + esc(rel) + '<small>' + esc(relSub) + '</small></div>' +
       '<div class="cmp-person them' + (lg ? ' is-legend' : '') + '"><span class="who">相手' + (lg ? ' <span class="legend-badge">★ ' + esc(lg.badge) + '</span>' : '') + '</span>' +
         '<p class="name">' + (cross ? esc(ps.short) + ' ' : '') + esc(pn.name) + ' <span class="ki"><span class="k">' + pk + '</span>期</span></p>' +
         (pc ? '<span class="course">' + esc(pc.name) + '</span>' : '') +
-        '<p class="meta">' + PY + '年（' + wareki(PY) + '）入学・' + (PY + 5) + '年卒業</p></div>' +
+        '<p class="meta">' + PY + '年（' + wareki(PY) + '）入学・' + PG + '年卒業</p></div>' +
     '</div>';
     if (lg) html += '<p class="cmp-legend-line">★ ' + esc(lg.line) + '</p>';
     html += '<ul class="cmp-facts">' + facts.map(function (f) { return '<li>' + nowrapNums(esc(f)) + '</li>'; }).join('') + '</ul>';
@@ -814,19 +847,19 @@
   }
 
   function renderHint(info) {
-    fillHint($('value-hint'), info, selectedName(), state.mode, function (altY) {
+    fillHint($('value-hint'), info, selectedName(), state.mode, state.extra, function (altY) {
       state.mode = 'entry'; state.value = altY;
       $('mode-entry').checked = true;
       applyModeToInput(); render();
     });
   }
   // 入力欄の下の1行: 「→ 入学年、学科 n期」。候補が2つあるときは末尾に切り替えリンク
-  function fillHint(hint, info, n, mode, onAlt) {
+  function fillHint(hint, info, n, mode, extra, onAlt) {
     var Y = info.Y;
     var active = Y >= n.from && (n.to === null || Y <= n.to);
     var kiText = active ? n.name + kiFor(n, Y, state.counting) + '期' : 'この年に' + n.name + 'はありません';
     var t;
-    if (mode === 'ki') t = '→ ' + Y + '年（' + wareki(Y) + '）4月入学、' + (Y + 5) + '年3月卒業';
+    if (mode === 'ki') t = '→ ' + Y + '年（' + wareki(Y) + '）4月入学、' + gradYear(Y, extra) + '年3月卒業';
     else if (mode === 'birth' || mode === 'age') t = '→ ' + Y + '年（' + wareki(Y) + '）4月入学、' + kiText;
     else t = '→ ' + kiText;
     // 「、」の切れ目でだけ折り返す
@@ -849,6 +882,7 @@
     var parts = [state.school, n.slug];
     if (state.course) parts.push(state.course);
     parts.push(kiFor(n, Y, state.counting));
+    if (state.extra) parts.push('r' + state.extra);
     return parts.join('-');
   }
 
@@ -923,7 +957,7 @@
       state.mode = this.value;
       if (Y !== null) {
         if (state.mode === 'entry') state.value = Y;
-        else if (state.mode === 'grad') state.value = Y + 5;
+        else if (state.mode === 'grad') state.value = gradYear(Y, state.extra);
         else if (state.mode === 'birth') { state.value = Y - 16; state.month = 0; }
         else if (state.mode === 'age') {
           // 誕生月不明の第一候補が Y になる年齢
@@ -960,16 +994,16 @@
   $('p-school').addEventListener('change', function () { state.pSchool = this.value; buildPartnerDeptSelect(); applyPartnerInput(); render(); });
   $('p-dept').addEventListener('change', function () { state.pSlug = this.value; state.pCourse = ''; render(); });
   $('p-course').addEventListener('change', function () { state.pCourse = this.value; render(); });
-  // クリア: 数字と早生まれの選択を空にして入力を待つ。種類と学科はそのまま（欄の並びが変わらないように）
+  // クリア: 数字・早生まれ・留年を空にして入力を待つ。種類と学科はそのまま（欄の並びが変わらないように）
   $('clear').addEventListener('click', function () {
-    state.value = NaN; state.month = 0;
-    $('value').value = ''; $('month').value = '0';
+    state.value = NaN; state.month = 0; state.extra = 0;
+    $('value').value = ''; $('month').value = '0'; $('extra').value = '0';
     render();
     $('value').focus();
   });
   $('p-clear').addEventListener('click', function () {
-    state.pValue = NaN; state.pMonth = 0;
-    $('p-value').value = ''; $('p-month').value = '0';
+    state.pValue = NaN; state.pMonth = 0; state.pExtra = 0;
+    $('p-value').value = ''; $('p-month').value = '0'; $('p-extra').value = '0';
     render();
     $('p-value').focus();
   });
@@ -984,7 +1018,7 @@
       state.pMode = this.value;
       if (PY !== null) {
         if (state.pMode === 'entry') state.pValue = PY;
-        else if (state.pMode === 'grad') state.pValue = PY + 5;
+        else if (state.pMode === 'grad') state.pValue = gradYear(PY, state.pExtra);
         else if (state.pMode === 'birth') { state.pValue = PY - 16; state.pMonth = 0; }
         else if (state.pMode === 'age') { state.pValue = ageForEntry(PY); state.pMonth = 0; }
         else { var k = kiFor(partnerName(), PY, state.counting); state.pValue = k >= 1 ? k : 1; }
@@ -994,12 +1028,15 @@
     });
   });
   $('month').addEventListener('change', function () { state.month = readBorn(this.value); render(); });
+  // 留年: 卒業年モードのときは入力した卒業年を保つ（入学年がずれる）。ほかのモードは入学年を保つ（卒業年がずれる）
+  $('extra').addEventListener('change', function () { state.extra = readExtra(this.value); applyModeToInput(); render(); });
+  $('p-extra').addEventListener('change', function () { state.pExtra = readExtra(this.value); applyPartnerInput(); render(); });
 
 
   /* ---------- 初期化 ---------- */
   function readHash() {
     var h = (location.hash || '').replace(/^#/, '');
-    var m = /^([a-z]+)-([a-z]+)(?:-([a-z]+))?-(\d+)(?:-(t))?$/.exec(h);
+    var m = /^([a-z]+)-([a-z]+)(?:-([a-z]+))?-(\d+)(?:-r(\d))?(?:-(t))?$/.exec(h);
     if (!m) return;
     if (!SCHOOLS[m[1]]) return;
     var s = prepare(SCHOOLS[m[1]]);
@@ -1009,6 +1046,7 @@
     state.course = m[3] || '';
     state.mode = 'ki';
     state.value = parseInt(m[4], 10);
+    state.extra = readExtra(m[5]);
   }
 
   function init() {
@@ -1016,6 +1054,7 @@
     buildSchoolSelect();
     buildDeptSelect();
     buildMonthSelect();
+    buildExtraSelect();
     $('mode-' + state.mode).checked = true;
     $('p-mode-' + state.pMode).checked = true;
     applyModeToInput();
