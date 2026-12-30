@@ -13,6 +13,8 @@ window.KOSEN_SCHOOLS.hakodate = {
   id: "hakodate",
   name: "函館工業高等専門学校",
   short: "函館高専",
+  type: "国立",
+  pref: "北海道",
   localScope: "函館",   // できごとの地元の種類名（あの頃の絞り込みに出す）
   founded: 1962,
   // region: "hokkaido",  // data/regions.js のキー。北海道のできごとは量が多くなるので今は表示しない（データは regions.js に残す）
@@ -54,14 +56,14 @@ window.KOSEN_SCHOOLS.hakodate = {
   ],
   lineages: [
     {
-      id: "M", label: "機械系",
+      id: "M", label: "機械系", color: "#2f8a4c",   // 学科色: 機械=緑、電気=紫、情報=水色、物質=黄、土木=赤（同窓生の記憶による。生産システムは橙）
       names: [
         { slug: "kikai", name: "機械工学科", from: 1962, to: 2012 }
       ],
       successor: { lineage: "S", course: "kikai" }
     },
     {
-      id: "E", label: "電気系",
+      id: "E", label: "電気系", color: "#7a4fc2",
       names: [
         { slug: "denki", name: "電気工学科", from: 1962, to: 1999 },
         { slug: "denkidenshi", name: "電気電子工学科", from: 2000, to: 2012, change: "改称" }
@@ -69,14 +71,14 @@ window.KOSEN_SCHOOLS.hakodate = {
       successor: { lineage: "S", course: "denkidenshi" }
     },
     {
-      id: "J", label: "情報系",
+      id: "J", label: "情報系", color: "#3fb0e0",
       names: [
         { slug: "joho", name: "情報工学科", from: 1991, to: 2012 }
       ],
       successor: { lineage: "S", course: "joho" }
     },
     {
-      id: "S", label: "生産システム系",
+      id: "S", label: "生産システム系", color: "#e08a1f",
       names: [
         { slug: "seisan", name: "生産システム工学科", from: 2013, to: null, change: "改組" }
       ],
@@ -88,7 +90,7 @@ window.KOSEN_SCHOOLS.hakodate = {
       ]
     },
     {
-      id: "C", label: "化学系",
+      id: "C", label: "化学系", color: "#f2c200",
       names: [
         { slug: "kogyokagaku", name: "工業化学科", from: 1966, to: 1995 },
         { slug: "busshitsu", name: "物質工学科", from: 1996, to: 2012, change: "改組" },
@@ -96,7 +98,7 @@ window.KOSEN_SCHOOLS.hakodate = {
       ]
     },
     {
-      id: "Z", label: "土木系",
+      id: "Z", label: "土木系", color: "#d1382d",
       names: [
         { slug: "doboku", name: "土木工学科", from: 1962, to: 1994 },
         { slug: "kankyotoshi", name: "環境都市工学科", from: 1995, to: 2012, change: "改組" },

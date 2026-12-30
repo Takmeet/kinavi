@@ -3,7 +3,51 @@
 (function () {
   'use strict';
 
-  var SCHOOLS = window.KOSEN_SCHOOLS || {};
+  window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
+  var SCHOOLS = window.KOSEN_SCHOOLS;          // 読み込み済みの学校データ（data/schools/<id>.js が登録）
+  var LIST = window.KOSEN_LIST || [];          // 全国の高専の一覧（data/schools.js）。ready: true の学校だけ選べる
+  var LIST_BY_ID = {};
+  LIST.forEach(function (e) { LIST_BY_ID[e.id] = e; });
+  // 学校データを必要になったときに読む。読み終わったら cb(成功したか)
+  var loading = {};
+  function ensureSchool(id, cb) {
+    if (SCHOOLS[id]) { cb(true); return; }
+    if (!LIST_BY_ID[id]) { cb(false); return; }
+    if (loading[id]) { loading[id].push(cb); return; }
+    loading[id] = [cb];
+    var el = document.createElement('script');
+    el.src = 'data/schools/' + id + '.js';
+    function done(ok) { var cbs = loading[id]; delete loading[id]; cbs.forEach(function (f) { f(ok); }); }
+    el.onload = function () { done(!!SCHOOLS[id]); };
+    el.onerror = function () { done(false); };
+    document.head.appendChild(el);
+  }
+  // 学科の色。学校データの lineage.color、なければ既定の順。文字色は明るさで白か濃色
+  var PALETTE = ['#2f6fb5', '#d1382d', '#2f8a4c', '#7a4fc2', '#e08a1f', '#f2c200', '#3fb0e0', '#b5356f', '#5b6b7a', '#8a6d3b'];
+  function inkFor(hex) {
+    var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+    if (!m) return '#fff';
+    var r = parseInt(m[1], 16) / 255, g = parseInt(m[2], 16) / 255, b = parseInt(m[3], 16) / 255;
+    var lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.5 ? '#1d1d1f' : '#fff';
+  }
+  var coloredSchool = null;
+  function applySchoolColors(s) {
+    if (coloredSchool === s.id) return;
+    coloredSchool = s.id;
+    var root = document.documentElement.style;
+    s.lineages.forEach(function (L, i) {
+      var c = L.color || PALETTE[i % PALETTE.length];
+      root.setProperty('--c-' + L.id, c);
+      root.setProperty('--c-' + L.id + '-ink', inkFor(c));
+    });
+  }
+  // その年にその学校が名乗っていた略称（統合前の旧校名など）
+  function schoolShortAt(s, Y) {
+    var f = s.formerNames || [];
+    for (var i = 0; i < f.length; i++) if (Y >= f[i].from && Y <= f[i].to) return f[i].short || f[i].name;
+    return s.short;
+  }
   var COMMON = window.KOSEN_COMMON || { contests: [], events: [], sources: [] };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -172,16 +216,34 @@
   }
 
   /* ---------- UI 構築 ---------- */
+  function selectableSchools() {
+    var ids = LIST.filter(function (e) { return e.ready || SCHOOLS[e.id]; });
+    if (!ids.length) ids = Object.keys(SCHOOLS).map(function (id) { return { id: id, name: SCHOOLS[id].name, region: '' }; });
+    return ids;
+  }
   function fillSchoolOptions(sel, value) {
     sel.innerHTML = '';
-    Object.keys(SCHOOLS).forEach(function (id) {
-      var o = document.createElement('option');
-      o.value = id; o.textContent = SCHOOLS[id].name;
-      sel.appendChild(o);
+    var groups = {}, order = [];
+    selectableSchools().forEach(function (e) {
+      var g = e.region || '';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(e);
     });
-    var more = document.createElement('option');
-    more.disabled = true; more.textContent = 'ほかの高専は準備中';
-    sel.appendChild(more);
+    order.forEach(function (g) {
+      var parent = sel;
+      if (g && order.length > 1) { parent = document.createElement('optgroup'); parent.label = g; sel.appendChild(parent); }
+      groups[g].forEach(function (e) {
+        var o = document.createElement('option');
+        o.value = e.id; o.textContent = e.name;
+        parent.appendChild(o);
+      });
+    });
+    var total = LIST.length || Object.keys(SCHOOLS).length;
+    if (selectableSchools().length < total) {
+      var more = document.createElement('option');
+      more.disabled = true; more.textContent = 'ほかの高専は準備中';
+      sel.appendChild(more);
+    }
     sel.value = value;
   }
   function buildSchoolSelect() {
@@ -189,7 +251,7 @@
     if (!SCHOOLS[state.pSchool]) state.pSchool = state.school;
     fillSchoolOptions($('p-school'), state.pSchool);
     // 高専が1校しかないあいだは選ばせない（見出しに学校名が出ている）
-    var single = Object.keys(SCHOOLS).length < 2;
+    var single = selectableSchools().length < 2;
     $('school-field').hidden = single;
     $('p-school-field').hidden = single;
   }
@@ -453,7 +515,7 @@
       out.label = Y + '年入学';
       var actual = nameAt(L, Y);
       if (Y < s.founded) {
-        out.warn = s.short + 'の開校は' + s.founded + '年です。' + Y + '年には学校そのものがまだありません。';
+        out.warn = schoolShortAt(s, s.founded) + 'の開校は' + s.founded + '年です。' + Y + '年には学校そのものがまだありません。';
       } else if (Y < n.from) {
         out.warn = n.name + 'は' + n.from + '年入学生からです。' + Y + '年入学は' +
           (actual ? actual.name + ' ' + kiFor(actual, Y, state.counting) + '期にあたります。' : (n === L.names[0] ? '' : L.names[0].name + 'もまだない年です。'));
@@ -472,7 +534,7 @@
     var G = gradYear(Y, state.extra);
     out.entry = yearJa(Y) + '4月入学';
     out.grad = yearJa(G) + '3月卒業';
-    if (Y >= s.founded) out.chips.push(s.short + 'の第' + (Y - s.founded + 1) + '回入学生');
+    if (Y >= s.founded) out.chips.push(schoolShortAt(s, Y) + 'の第' + (Y - s.founded + 1) + '回入学生');
     // 本人によって変わるものだけ（開校年・校訓は全員共通なので出さない）
     out.school = [];
     var pr = principalsDuring(Y);
@@ -920,6 +982,10 @@
     syncDeptOptions();
     var info = entryInfo();
     document.body.classList.toggle('no-input', !info);
+    var s0 = school();
+    applySchoolColors(s0);
+    $('school-eyebrow').textContent = s0.name;
+    document.title = '期ナビ ' + s0.short;
     if (!info) {
       $('value-hint').textContent = '数字を入れてください';
       $('summary').innerHTML = '';
@@ -938,7 +1004,9 @@
       return (a.lineage.id === ownId ? 0 : 1) - (b.lineage.id === ownId ? 0 : 1) || a._i - b._i;
     });
     var sum = summaryFor(Y);
+    applySchoolColors(s);
     $('school-eyebrow').textContent = s.name;
+    document.title = '期ナビ ' + s.short;
     renderHint(info);
     renderSummary(Y, sum);
     renderRows(Y, rows);
@@ -958,7 +1026,7 @@
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
       }).join('、');
     }
-    $('source-list').innerHTML = '出典: ' + s.sources.concat(COMMON.sources || []).map(function (src) {
+    $('source-list').innerHTML = '出典: ' + (s.sources || []).concat(COMMON.sources || []).map(function (src) {
       return '<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.label) + '</a>';
     }).join('、');
   }
@@ -970,7 +1038,12 @@
   }
 
   $('school').addEventListener('change', function () {
-    state.school = this.value; buildDeptSelect(); applyModeToInput(); render();
+    var id = this.value, sel = this;
+    ensureSchool(id, function (ok) {
+      if (!ok) { sel.value = state.school; return; }
+      state.school = id; state.slug = ''; state.course = '';
+      buildDeptSelect(); applyModeToInput(); render();
+    });
   });
   $('dept').addEventListener('change', function () {
     state.slug = this.value; state.course = ''; buildCourseSelect(); render();
@@ -1020,7 +1093,14 @@
       });
     });
   })();
-  $('p-school').addEventListener('change', function () { state.pSchool = this.value; buildPartnerDeptSelect(); applyPartnerInput(); render(); });
+  $('p-school').addEventListener('change', function () {
+    var id = this.value, sel = this;
+    ensureSchool(id, function (ok) {
+      if (!ok) { sel.value = state.pSchool; return; }
+      state.pSchool = id; state.pSlug = ''; state.pCourse = '';
+      buildPartnerDeptSelect(); applyPartnerInput(); render();
+    });
+  });
   $('p-dept').addEventListener('change', function () { state.pSlug = this.value; state.pCourse = ''; render(); });
   $('p-course').addEventListener('change', function () { state.pCourse = this.value; render(); });
   // クリア: 数字・早生まれ・留年を空にして入力を待つ。種類と学科はそのまま（欄の並びが変わらないように）
@@ -1079,6 +1159,12 @@
   }
 
   function init() {
+    // #<school>-… で開かれたら、その学校のデータを先に読む
+    var m = /^#([a-z]+)-/.exec(location.hash || '');
+    var want = (m && LIST_BY_ID[m[1]]) ? m[1] : state.school;
+    ensureSchool(want, function () { initWith(); });
+  }
+  function initWith() {
     readHash();
     buildSchoolSelect();
     buildDeptSelect();

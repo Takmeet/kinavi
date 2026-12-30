@@ -23,9 +23,11 @@
 - `index.html` … ページ本体
 - `app.js` … 学校に依存しない計算と描画
 - `style.css` … 見た目
-- `data/hakodate.js` … 函館高専の学科変遷データ（出典: 公式サイト「沿革」）
-- `data/hakodate.js` の `records` … 函館高専の全国大会の記録（ロボコン・プロコン・デザコン・英語プレコン・体育大会・全国高専ラグビー・将棋・ワイヤレステック、約125件。ロボコンは1989年度から毎年）。出典URLつき。学生個人名は載せない。一次資料で確認できないものは `verified: false`。「出場なし」の年は入れない
-- `data/hakodate.js` の `events` … 函館高専のできごと（学科設置・施設・周年など）と、`scope: "函館"` を付けた函館・道南のできごと（出典: 函館市公式・事業者公式・Wikipedia）
+- `data/schools.js` … 全国の高専58校の一覧（id・正式名称・略称・地方）。`ready: true` の学校だけ「高専」の選択欄に出る。選択欄は2校以上あるときだけ見える
+- `data/schools/<id>.js` … 各高専の学科変遷データ（書き方は `data/FORMAT.md`）。選ばれたときに `app.js` が `<script>` を足して読む（遅延読み込み）。`#<id>-…` 付きで開いたときはその学校を先に読む
+- `data/schools/hakodate.js` … 函館高専の学科変遷データ（出典: 公式サイト「沿革」）。`index.html` から最初に読む唯一の学校
+- `data/schools/hakodate.js` の `records` … 函館高専の全国大会の記録（ロボコン・プロコン・デザコン・英語プレコン・体育大会・全国高専ラグビー・将棋・ワイヤレステック、約125件。ロボコンは1989年度から毎年）。出典URLつき。学生個人名は載せない。一次資料で確認できないものは `verified: false`。「出場なし」の年は入れない
+- `data/schools/hakodate.js` の `events` … 函館高専のできごと（学科設置・施設・周年など）と、`scope: "函館"` を付けた函館・道南のできごと（出典: 函館市公式・事業者公式・Wikipedia）
 - `data/common.js` … 全国の高専に共通するできごとと全国大会（ロボコン・プロコン・デザコン・英語プレコン・体育大会・ラグビー・将棋・ワイヤレステック）の第1回年度（出典: 高専機構「沿革」ほか）。`scope: "世の中"` を付けた一般のできごと（元号・消費税・震災など）もここにあるが、2026-12-30 に「いらない」となり表示しない（`app.js` の `SCOPE_ORDER` にない種類は出ない）
 - `data/regions.js` … 地域（北海道など）のできごと。学校データの `region: "hokkaido"` で参照する
 
@@ -35,11 +37,9 @@
 
 ### ほかの高専を追加するには
 
-1. `data/<school>.js` を作り、`window.KOSEN_SCHOOLS.<school> = {...}` を登録する。
-   形式は `hakodate.js` のコメントを参照（系統 `lineages` → 学科名 `names` に `from`/`to` 入学年度、
-   `change` に "改称" か "改組"、統合先は `successor`、統合後のコースは `courses`）。
-2. `index.html` の `<script src="data/hakodate.js">` の隣に `<script>` を1行足す。
-3. 「高専」のプルダウンに自動で出る。
+1. `data/schools/<id>.js` を作り、`window.KOSEN_SCHOOLS.<id> = {...}` を登録する。書き方は `data/FORMAT.md`（系統 `lineages` → 学科名 `names` に `from`/`to` 入学年度、`change` に "改称" か "改組"、統合先は `successor`、統合後のコースは `courses`、学科色は `color`、統合校は `formerNames`）。
+2. `data/schools.js` のその学校に `ready: true` を付ける。それで「高専」のプルダウンに出る。`index.html` は触らない。
+3. 学科の色は `lineages[].color`。なければ `app.js` の `PALETTE` の順で割り当て、帯の文字色は明るさで白か濃色を自動で選ぶ（`--c-<系統id>` / `--c-<系統id>-ink` を :root に入れる）。
 4. 地域のできごとを出すなら `data/regions.js` に `window.KOSEN_REGIONS.<region>` を足し、学校データに `region: "<region>"` を書く。
 
 ### 期の数え方
