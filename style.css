@@ -170,7 +170,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-v
 
 /* 年表 */
 .timeline-scroll { overflow-x: auto; }
-.timeline-scroll svg { display: block; min-width: 1000px; width: 100%; height: auto; font-family: var(--font-body); }
+.timeline-scroll svg { display: block; width: 100%; height: auto; font-family: var(--font-body); } /* min-width は app.js が年数から付ける（1年18px、縮小しない） */
 
 /* アクション */
 button {

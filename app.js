@@ -23,7 +23,7 @@
     document.head.appendChild(el);
   }
   // 学科の色。学校データの lineage.color、なければ既定の順。文字色は明るさで白か濃色
-  var PALETTE = ['#2f6fb5', '#d1382d', '#2f8a4c', '#7a4fc2', '#e08a1f', '#f2c200', '#3fb0e0', '#b5356f', '#5b6b7a', '#8a6d3b'];
+  var PALETTE = ['#2f6fb5', '#d1382d', '#2f8a4c', '#7a4fc2', '#e08a1f', '#f2c200', '#3fb0e0', '#b5356f', '#5b6b7a', '#8a6d3b', '#1f9e8e', '#c45a1c', '#6b8e23', '#8e4a9e', '#2b4a8c', '#a0522d'];
   function inkFor(hex) {
     var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
     if (!m) return '#fff';
@@ -36,8 +36,19 @@
     if (coloredSchool === s.id) return;
     coloredSchool = s.id;
     var root = document.documentElement.style;
-    s.lineages.forEach(function (L, i) {
-      var c = L.color || PALETTE[i % PALETTE.length];
+    var byId = {}, resolved = {}, used = 0;
+    s.lineages.forEach(function (L) { byId[L.id] = L; });
+    function colorOf(L, depth) {
+      if (resolved[L.id]) return resolved[L.id];
+      var c = L.color;
+      // 旧学科1つを引き継いだ系統（改組後の学科）は旧学科と同じ色
+      if (!c && L.predecessors && L.predecessors.length === 1 && byId[L.predecessors[0]] && depth < 5) c = colorOf(byId[L.predecessors[0]], depth + 1);
+      if (!c) c = PALETTE[(used++) % PALETTE.length];
+      resolved[L.id] = c;
+      return c;
+    }
+    s.lineages.forEach(function (L) {
+      var c = colorOf(L, 0);
       root.setProperty('--c-' + L.id, c);
       root.setProperty('--c-' + L.id + '-ink', inkFor(c));
     });
@@ -346,17 +357,24 @@
     syncPartnerDeptOptions();
   }
 
-  function buildCourseSelect() { state.course = fillCourseSelect($('course-field'), $('course'), selectedName().lineage, state.course); }
-  function buildPartnerCourseSelect() { state.pCourse = fillCourseSelect($('p-course-field'), $('p-course'), partnerName().lineage, state.pCourse); }
+  function buildCourseSelect() { state.course = fillCourseSelect($('course-field'), $('course'), selectedName().lineage, state.course, entryYear()); }
+  function buildPartnerCourseSelect() { var pi = partnerInfo(); state.pCourse = fillCourseSelect($('p-course-field'), $('p-course'), partnerName().lineage, state.pCourse, pi ? pi.Y : null); }
+  // コースがその入学年にあったか（courses[].from/to は入学年度。無ければ常にあり）
+  function courseActive(c, Y) {
+    if (Y === null || Y === undefined) return true;
+    return (!c.from || Y >= c.from) && (!c.to || Y <= c.to);
+  }
+  function coursesAt(L, Y) { return (L.courses || []).filter(function (c) { return courseActive(c, Y); }); }
   // コース欄を埋める。コースのない学科なら隠して '' を返す
-  function fillCourseSelect(wrap, sel, L, current) {
-    if (!L.courses) { wrap.hidden = true; return ''; }
+  function fillCourseSelect(wrap, sel, L, current, Y) {
+    var list = coursesAt(L, Y);
+    if (!list.length) { wrap.hidden = true; return ''; }
     wrap.hidden = false;
     sel.innerHTML = '';
     var none = document.createElement('option');
     none.value = ''; none.textContent = '（選ばない）';
     sel.appendChild(none);
-    L.courses.forEach(function (c) {
+    list.forEach(function (c) {
       var o = document.createElement('option');
       o.value = c.slug; o.textContent = c.name;
       sel.appendChild(o);
@@ -552,6 +570,22 @@
       var ar = ageRange(Y);
       out.chips.push('今は ' + ar[0] + '〜' + ar[1] + ' 歳');
     }
+    // 留年すると卒業がずれる。いっしょに卒業するのは留年分あとに入学した人たち（自分の年齢は変わらない）
+    if (state.extra && Y >= s.founded) {
+      var Y2 = Y + state.extra;   // 卒業時の同期の入学年
+      var r2 = resolveSlugForYear(s, n.slug, course ? course.slug : '', Y2);
+      var n2 = s.bySlug[r2.slug];
+      if (n2 && Y2 >= n2.from && (n2.to === null || Y2 <= n2.to)) {
+        var c2 = null;
+        (n2.lineage.courses || []).forEach(function (x) { if (x.slug === r2.course) c2 = x; });
+        var who = (n2 === n ? '' : n2.name + (c2 ? ' ' + c2.name : '') + ' ');
+        out.chips.push('卒業時の同期は ' + who + kiFor(n2, Y2, state.counting) + '期');
+      }
+      if (Y2 <= CURRENT_ENTRY_YEAR) {
+        var ar2 = ageRange(Y2);
+        out.chips.push('卒業時の同期は今 ' + ar2[0] + '〜' + ar2[1] + ' 歳');
+      }
+    }
     return out;
   }
 
@@ -599,16 +633,19 @@
     var x0 = s.founded - 1;
     var G = gradYear(Y, state.extra);
     var x1 = Math.max(CURRENT_ENTRY_YEAR, G) + 2;
-    var W = 960, padL = 12, padR = 12, rowH = 50, top = 30, axisH = 44; // 帯は40px。コースの帯は2行書く
-    // コース制の統合学科（生産システム工学科）は自分の段を持たず、各コースを元の学科の帯の後ろに同じ色でつなげる
-    function merged(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return c.lineage && s.byId[c.lineage]; })); }
-    var rowLineages = s.lineages.filter(function (L) { return !merged(L); });
-    var mergedLineages = s.lineages.filter(merged);
+    var padL = 12, padR = 12, rowH = 50, top = 30, axisH = 44; // 帯は40px。コースの帯は2行書く
+    var W = Math.max(960, (x1 - x0) * 18 + padL + padR); // 1年18px。画面より広ければ横スクロール（縮小はしない）
+    // コース制の統合学科（生産システム工学科など）: 旧学科に対応する（lineage のある）コースは、元の学科の帯の後ろに同じ色でつなげる。
+    // 全コースに対応があれば統合学科の段は作らない。対応のないコースがあれば統合学科の段も残す
+    function hasMapped(L) { return !!(L.courses && L.courses.some(function (c) { return c.lineage && s.byId[c.lineage]; })); }
+    function allMapped(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return c.lineage && s.byId[c.lineage]; })); }
+    var rowLineages = s.lineages.filter(function (L) { return !allMapped(L); });
+    var mergedLineages = s.lineages.filter(hasMapped);
     var rows = rowLineages.length;
     var H = top + rows * rowH + axisH;
     var px = function (yr) { return padL + (yr - x0) / (x1 - x0) * (W - padL - padR); };
     var out = [];
-    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学科の変遷と在学期間の年表">');
+    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" style="min-width:' + W + 'px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学科の変遷と在学期間の年表">');
     // 在学期間の帯
     var bx = px(Y), bw = px(G) - bx;
     out.push('<rect x="' + bx + '" y="' + (top - 18) + '" width="' + bw + '" height="' + (rows * rowH + 18) + '" style="fill:var(--glow-soft)"/>');
@@ -625,16 +662,20 @@
     // 学科の帯
     // 帯と文字。labels は候補を長い順に並べ、幅に入る最初のものを書く。labels2 があれば2行目
     function barText(x, w, baseline, cid, labels) {
-      for (var k = 0; k < labels.length; k++) {
-        if (w > labels[k].length * 14 + 12) {
-          out.push('<text x="' + (x + 8) + '" y="' + baseline + '" font-size="15" font-weight="700" style="fill:var(--c-' + cid + '-ink, #fff)">' + esc(labels[k]) + '</text>');
-          return;
+      // 15px で入る候補を探し、なければ 13px で試す（候補は長い順）
+      var sizes = [[15, 14], [13, 12.2]];
+      for (var si = 0; si < sizes.length; si++) {
+        for (var k = 0; k < labels.length; k++) {
+          if (w > labels[k].length * sizes[si][1] + 12) {
+            out.push('<text x="' + (x + 8) + '" y="' + baseline + '" font-size="' + sizes[si][0] + '" font-weight="700" style="fill:var(--c-' + cid + '-ink, #fff)">' + esc(labels[k]) + '</text>');
+            return;
+          }
         }
       }
     }
-    function bar(x, w, y, cid, labels, labels2) {
+    function bar(x, w, y, cid, labels, labels2, tip) {
       var h = rowH - 10;
-      out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + h + '" rx="4" style="fill:var(--c-' + cid + ')" opacity="0.9"/>');
+      out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + h + '" rx="4" style="fill:var(--c-' + cid + ')" opacity="0.9"><title>' + esc(tip || labels[0]) + '</title></rect>');
       if (labels2) {
         barText(x, w, y + 17, cid, labels);
         barText(x, w, y + 34, cid, labels2);
@@ -647,17 +688,28 @@
       L.names.forEach(function (n) {
         var from = n.from, to = (n.to === null ? CURRENT_ENTRY_YEAR : n.to) + 1;
         var x = px(from);
-        bar(x, px(to) - x, y, L.id, [n.name + ' ' + from + '〜', n.name]);
+        var tip = n.name + ' ' + from + '〜' + (n.to === null ? '' : n.to) + '年入学';
+        bar(x, px(to) - x, y, L.id, [n.name + ' ' + from + '〜', n.name, n.name.replace(/(工学科|学科)$/, '')], null, tip);
       });
-      // この学科を引き継いだコース（生産システム工学科 機械コース など）を同じ色で後ろにつなげる
+      // この学科を引き継いだコース（生産システム工学科 機械コース など）を同じ色で後ろにつなげる。
+      // 同じ期間のコースが複数あれば1本の帯に「・」でつなげて書く。コースの from/to があればその期間
       mergedLineages.forEach(function (S) {
+        var groups = {}, order = [];
         S.courses.forEach(function (c) {
           if (c.lineage !== L.id) return;
-          S.names.forEach(function (n) {
-            var from = n.from, to = (n.to === null ? CURRENT_ENTRY_YEAR : n.to) + 1;
-            var x = px(from) + 2;
-            bar(x, px(to) - x, y, L.id, [n.name, n.name.replace(/工学科$/, '')], [c.name + ' ' + from + '〜', c.name]);
-          });
+          var from = c.from || S.names[0].from;
+          var to = (c.to !== undefined && c.to !== null) ? c.to : S.end;
+          var key = from + ':' + to;
+          if (!groups[key]) { groups[key] = { from: from, to: to, names: [] }; order.push(key); }
+          groups[key].names.push(c.name);
+        });
+        order.forEach(function (key) {
+          var g = groups[key];
+          var n = nameAt(S, g.from) || S.names[0];
+          var toX = (g.to === null ? CURRENT_ENTRY_YEAR : g.to) + 1;
+          var x = px(g.from) + 2;
+          var joined = g.names.join('・');
+          bar(x, px(toX) - x, y, L.id, [n.name, n.name.replace(/(工学科|学科)$/, '')], [joined + ' ' + g.from + '〜', joined, g.names[0]], n.name + ' ' + joined + ' ' + g.from + '〜' + (g.to === null ? '' : g.to) + '年入学');
         });
       });
       // 統合先への矢印（統合先が自分の段を持つときだけ）
@@ -905,7 +957,7 @@
     }
     // 在学が重ならず入れ違いでもない場合は「○年後輩/先輩」だけで十分（卒業からの年数は出さない）
     if (cross) {
-      facts.push(ps.short + 'は' + ps.founded + '年開校、' + s.short + 'は' + s.founded + '年開校です。先輩・後輩は入学年で比べています。');
+      facts.push(schoolShortAt(ps, ps.founded) + 'は' + ps.founded + '年開校、' + schoolShortAt(s, s.founded) + 'は' + s.founded + '年開校です。先輩・後輩は入学年で比べています。');
     }
     // あなたを相手の学科名で数えると何期か（同じ高専で、学科が違うときだけ）
     if (!cross && pn.lineage.id !== yourL.id) {
@@ -923,12 +975,12 @@
     var yc = selectedCourse(), pc = partnerCourse();
     var html = '<div class="cmp-grid">' +
       '<div class="cmp-person you"><span class="who">あなた</span>' +
-        '<p class="name">' + (cross ? esc(s.short) + ' ' : '') + esc(you.name) + (yourKi !== null ? ' <span class="ki"><span class="k">' + yourKi + '</span>期</span>' : '') + '</p>' +
+        '<p class="name">' + (cross ? esc(schoolShortAt(s, Y)) + ' ' : '') + esc(you.name) + (yourKi !== null ? ' <span class="ki"><span class="k">' + yourKi + '</span>期</span>' : '') + '</p>' +
         (yc ? '<span class="course">' + esc(yc.name) + '</span>' : '') +
         '<p class="meta">' + Y + '年（' + wareki(Y) + '）入学・' + G + '年卒業</p></div>' +
       '<div class="cmp-rel">' + esc(rel) + '<small>' + esc(relSub) + '</small></div>' +
       '<div class="cmp-person them' + (lg ? ' is-legend' : '') + '"><span class="who">相手' + (lg ? ' <span class="legend-badge">★ ' + esc(lg.badge) + '</span>' : '') + '</span>' +
-        '<p class="name">' + (cross ? esc(ps.short) + ' ' : '') + esc(pn.name) + ' <span class="ki"><span class="k">' + pk + '</span>期</span></p>' +
+        '<p class="name">' + (cross ? esc(schoolShortAt(ps, PY)) + ' ' : '') + esc(pn.name) + ' <span class="ki"><span class="k">' + pk + '</span>期</span></p>' +
         (pc ? '<span class="course">' + esc(pc.name) + '</span>' : '') +
         '<p class="meta">' + PY + '年（' + wareki(PY) + '）入学・' + PG + '年卒業</p></div>' +
     '</div>';
