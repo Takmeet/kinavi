@@ -67,7 +67,7 @@
   /* ---------- 状態 ---------- */
   var state = {
     school: 'hakodate',
-    slug: 'joho',
+    slug: 'kikai',   // 開いたときは一番歴史の長い機械工学科
     course: '',
     mode: 'ki',       // ki | entry | grad | birth | age
     value: NaN,       // 開いたときは空。#… 付きで開いたときだけ入る
