@@ -1,40 +1,33 @@
-# kosen-life
+# kinavi — 期ナビ
 
-函館高専の同窓会を盛り上げるためのコンテンツ置き場。
+高専生・高専OB向けツール群 kosen-life の最初のツール。函館高専版。
 
 ## 公開（GitHub Pages）
 
-リポジトリ: https://github.com/Takmeet/kosen-life （公開）。配信: https://takmeet.github.io/kosen-life/ （期ナビは /ki-converter/）。2026-12-30 に Public 化と Pages（main / root）を有効化済み
-
-構成は Pages の「main ブランチの / (root)」からそのまま配信できる形にしてある。
-
-- `index.html` … トップページ。ツールの一覧（今は期ナビだけ）
-- `.nojekyll` … Jekyll の処理を止める（`_` で始まるファイルが消えたり、HTML が変換されたりしないように）
-- `ki-converter/` … 期ナビ。相対パスだけで動くので、どのサブパスに置いても動く
-
-公開手順（GitHub の画面で行う。Private のままだと Pages は有料プランでしか使えないので、無料プランなら先に Public にする）:
-
-1. Settings → General → Danger Zone → Change repository visibility → Public
-2. Settings → Pages → Build and deployment → Source: Deploy from a branch、Branch: main / (root) → Save
-3. 数分後に https://takmeet.github.io/kosen-life/ でトップページ、https://takmeet.github.io/kosen-life/ki-converter/ で期ナビが開く。末尾に `#hakodate-joho-13` のように付けると結果つきで共有できる
-4. 以後は main に push するだけで反映される（反映まで1〜2分）
+- リポジトリ: https://github.com/Takmeet/kinavi （公開。2026-12-30 に kosen-life から改名）
+- 配信: https://takmeet.github.io/kinavi/ （結果つきで共有するときは末尾に `#hakodate-joho-13` のように付ける）
+- Pages の設定: Deploy from a branch、main / (root)。main に push すれば1〜2分で反映される
+- `.nojekyll` は Jekyll の処理を止めるための空ファイル（`_` で始まる作業ファイルが消されないように）
+- 相対パスだけで動くので、どのサブパスに置いても動く
 
 公開前の確認: 学生・教員の個人名が入っていないこと（校長名のみ可）、写真を使っていないこと、`verified: false` の記録が「未確認」と表示されること。
 
-## ki-converter — 期ナビ
+今後のツールは kosen-life の方針どおり、1ツール1リポジトリで https://takmeet.github.io/<ツール名>/ に置く。手元の親フォルダ kosen-life はそのまま。
+
+## 期ナビの中身
 
 自分の学科と期（または入学年・卒業年・生まれた年・今の年齢）を入れると、同期の他学科が何期か、
 先輩から見るとどう見えるか（自分の入学より前に終わった学科名で数え続けたら何期か。「電気工学科でいうと42期」）、後輩から見るとどう見えるか（入学より後にできた学科名が卒業の何年後にできたか。「生産システム工学科は卒業の5年後にできた」）を一覧と年表で示す静的ページ。入力欄の下は「自分」「あの頃」「比べる」の3タブ。「自分」にカード・同期の一覧・先輩/後輩から見た期・学科の流れ図をまとめて出す。
 「比べる」は相手も自分と同じ5通り（期・入学年・卒業年・生年月・年齢）で入れられ、年がわかる入力では相手の学科もその年にあった学科だけに絞られる。何年先輩・後輩か、在学の重なり（何年生のとき相手は何年生か・入れ違い・卒業の何年後）、「あなたは相手の学科名でいうと何期」だけを出す。相手の年齢や「まだ生まれていない」は出さない（失礼になるため）。一桁期の「レジェンド」バッジは自分のカードにだけ付く。
 
-- `ki-converter/index.html` … ページ本体
-- `ki-converter/app.js` … 学校に依存しない計算と描画
-- `ki-converter/style.css` … 見た目
-- `ki-converter/data/hakodate.js` … 函館高専の学科変遷データ（出典: 公式サイト「沿革」）
-- `ki-converter/data/hakodate.js` の `records` … 函館高専の全国大会の記録（ロボコン・プロコン・デザコン・英語プレコン・体育大会・全国高専ラグビー・将棋・ワイヤレステック、約125件。ロボコンは1989年度から毎年）。出典URLつき。学生個人名は載せない。一次資料で確認できないものは `verified: false`。「出場なし」の年は入れない
-- `ki-converter/data/hakodate.js` の `events` … 函館高専のできごと（学科設置・施設・周年など）と、`scope: "函館"` を付けた函館・道南のできごと（出典: 函館市公式・事業者公式・Wikipedia）
-- `ki-converter/data/common.js` … 全国の高専に共通するできごとと全国大会（ロボコン・プロコン・デザコン・英語プレコン・体育大会・ラグビー・将棋・ワイヤレステック）の第1回年度（出典: 高専機構「沿革」ほか）。`scope: "世の中"` を付けた一般のできごと（元号・消費税・震災など）もここにあるが、2026-12-30 に「いらない」となり表示しない（`app.js` の `SCOPE_ORDER` にない種類は出ない）
-- `ki-converter/data/regions.js` … 地域（北海道など）のできごと。学校データの `region: "hokkaido"` で参照する
+- `index.html` … ページ本体
+- `app.js` … 学校に依存しない計算と描画
+- `style.css` … 見た目
+- `data/hakodate.js` … 函館高専の学科変遷データ（出典: 公式サイト「沿革」）
+- `data/hakodate.js` の `records` … 函館高専の全国大会の記録（ロボコン・プロコン・デザコン・英語プレコン・体育大会・全国高専ラグビー・将棋・ワイヤレステック、約125件。ロボコンは1989年度から毎年）。出典URLつき。学生個人名は載せない。一次資料で確認できないものは `verified: false`。「出場なし」の年は入れない
+- `data/hakodate.js` の `events` … 函館高専のできごと（学科設置・施設・周年など）と、`scope: "函館"` を付けた函館・道南のできごと（出典: 函館市公式・事業者公式・Wikipedia）
+- `data/common.js` … 全国の高専に共通するできごとと全国大会（ロボコン・プロコン・デザコン・英語プレコン・体育大会・ラグビー・将棋・ワイヤレステック）の第1回年度（出典: 高専機構「沿革」ほか）。`scope: "世の中"` を付けた一般のできごと（元号・消費税・震災など）もここにあるが、2026-12-30 に「いらない」となり表示しない（`app.js` の `SCOPE_ORDER` にない種類は出ない）
+- `data/regions.js` … 地域（北海道など）のできごと。学校データの `region: "hokkaido"` で参照する
 
 「あの頃のできごと」は一つの一覧で、学校 / 大会 / 全国高専 / 函館 のボタンで絞り込む（複数選べる。「すべて」で戻す。2種類以上を見ているときは各行に種類の印が付く）。大会の行は「大会名 第N回「課題名」: 成績」に揃え、ロボット名・スコアなどは薄い補足（大会タブには各大会の第1回と学校の記録が年度順に並び、上に在学中の回数「高専ロボコン 第16〜20回…」を1行出す）（北海道のできごとは `regions.js` にあるが、学校データの `region` をコメントアウトしてあるので表示しない）。ツール名は `index.html` の `<title>` と `#app-name` の2か所で持つ。できごとは `{ year, month?, scope?, text, source?, verified? }` の形で、1〜3月のものは前の年度として扱う。
 
@@ -42,7 +35,7 @@
 
 ### ほかの高専を追加するには
 
-1. `ki-converter/data/<school>.js` を作り、`window.KOSEN_SCHOOLS.<school> = {...}` を登録する。
+1. `data/<school>.js` を作り、`window.KOSEN_SCHOOLS.<school> = {...}` を登録する。
    形式は `hakodate.js` のコメントを参照（系統 `lineages` → 学科名 `names` に `from`/`to` 入学年度、
    `change` に "改称" か "改組"、統合先は `successor`、統合後のコースは `courses`）。
 2. `index.html` の `<script src="data/hakodate.js">` の隣に `<script>` を1行足す。
