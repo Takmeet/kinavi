@@ -14,12 +14,16 @@
   --warn-bg: #fff4dc;
   --warn-ink: #6b4a00;
 
-  --c-M: #3b6ea5;
-  --c-E: #d08a1f;
-  --c-J: #2e8b7a;
-  --c-S: #7a56b8;
-  --c-C: #c2566e;
-  --c-Z: #7a8c3a;
+  /* 学科の色（函館高専の学科色: 機械=緑、電気=紫、情報=水色、物質=黄、土木=赤。生産システムは橙） */
+  --c-M: #2f8a4c;
+  --c-E: #7a4fc2;
+  --c-J: #3fb0e0;
+  --c-S: #e08a1f;
+  --c-C: #f2c200;
+  --c-Z: #d1382d;
+  /* 帯の上の文字色。明るい色（水色・黄）は濃い文字 */
+  --c-J-ink: #0b2a38;
+  --c-C-ink: #2b2200;
 
   --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
@@ -39,12 +43,12 @@
   --glow-soft: rgba(240, 194, 92, 0.16);
   --warn-bg: #3a2d0f;
   --warn-ink: #ffe3a3;
-  --c-M: #6f9fd4;
-  --c-E: #e2a84a;
-  --c-J: #55b3a0;
-  --c-S: #a687df;
-  --c-C: #e07a90;
-  --c-Z: #a3b85a;
+  --c-M: #4fb06c;
+  --c-E: #a687df;
+  --c-J: #5cc3ec;
+  --c-S: #e8a850;
+  --c-C: #f5d13a;
+  --c-Z: #e45f55;
   color-scheme: dark;
 }
 

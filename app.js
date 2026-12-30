@@ -538,7 +538,11 @@
     var G = gradYear(Y, state.extra);
     var x1 = Math.max(CURRENT_ENTRY_YEAR, G) + 2;
     var W = 960, padL = 12, padR = 12, rowH = 42, top = 30, axisH = 44;
-    var rows = s.lineages.length;
+    // コース制の統合学科（生産システム工学科）は自分の段を持たず、各コースを元の学科の帯の後ろに同じ色でつなげる
+    function merged(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return c.lineage && s.byId[c.lineage]; })); }
+    var rowLineages = s.lineages.filter(function (L) { return !merged(L); });
+    var mergedLineages = s.lineages.filter(merged);
+    var rows = rowLineages.length;
     var H = top + rows * rowH + axisH;
     var px = function (yr) { return padL + (yr - x0) / (x1 - x0) * (W - padL - padR); };
     var out = [];
@@ -557,28 +561,44 @@
       out.push('<text x="' + gx + '" y="' + (top + rows * rowH + 37) + '" text-anchor="middle" font-size="14" style="fill:var(--ink)">' + wareki(yr) + '</text>');
     }
     // 学科の帯
-    s.lineages.forEach(function (L, i) {
+    function bar(x, w, y, cid, labels) {
+      out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + (rowH - 10) + '" rx="4" style="fill:var(--c-' + cid + ')" opacity="0.9"/>');
+      for (var k = 0; k < labels.length; k++) {
+        if (w > labels[k].length * 14 + 12) {
+          out.push('<text x="' + (x + 8) + '" y="' + (y + (rowH - 10) / 2 + 5) + '" font-size="15" font-weight="700" style="fill:var(--c-' + cid + '-ink, #fff)">' + esc(labels[k]) + '</text>');
+          break;
+        }
+      }
+    }
+    rowLineages.forEach(function (L, i) {
       var y = top + i * rowH + 5;
       L.names.forEach(function (n) {
         var from = n.from, to = (n.to === null ? CURRENT_ENTRY_YEAR : n.to) + 1;
-        var x = px(from), w = px(to) - x;
-        out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + (rowH - 10) + '" rx="4" style="fill:var(--c-' + L.id + ')" opacity="0.9"/>');
-        var label = n.name + ' ' + from + '〜';
-        var textW = label.length * 14;
-        if (w > textW + 12) {
-          out.push('<text x="' + (x + 8) + '" y="' + (y + (rowH - 10) / 2 + 5) + '" font-size="15" font-weight="700" fill="#fff">' + esc(label) + '</text>');
-        } else if (w > n.name.length * 14 + 10) {
-          out.push('<text x="' + (x + 6) + '" y="' + (y + (rowH - 10) / 2 + 5) + '" font-size="15" font-weight="700" fill="#fff">' + esc(n.name) + '</text>');
-        }
+        var x = px(from);
+        bar(x, px(to) - x, y, L.id, [n.name + ' ' + from + '〜', n.name]);
       });
-      // 統合先への矢印
+      // この学科を引き継いだコース（生産システム工学科 機械コース など）を同じ色で後ろにつなげる
+      mergedLineages.forEach(function (S) {
+        S.courses.forEach(function (c) {
+          if (c.lineage !== L.id) return;
+          S.names.forEach(function (n) {
+            var from = n.from, to = (n.to === null ? CURRENT_ENTRY_YEAR : n.to) + 1;
+            var x = px(from) + 2;
+            var short = n.name.replace(/工学科$/, '');
+            bar(x, px(to) - x, y, L.id, [n.name + ' ' + c.name + ' ' + from + '〜', short + ' ' + c.name + ' ' + from + '〜', short + ' ' + c.name, c.name]);
+          });
+        });
+      });
+      // 統合先への矢印（統合先が自分の段を持つときだけ）
       if (L.successor && L.end !== null) {
         var SL = s.byId[L.successor.lineage];
-        var si = s.lineages.indexOf(SL);
-        var ax = px(L.end + 1);
-        var ay1 = y + (rowH - 10) / 2;
-        var ay2 = top + si * rowH + 5 + (rowH - 10) / 2;
-        out.push('<path d="M' + ax + ' ' + ay1 + ' C ' + (ax + 10) + ' ' + ay1 + ', ' + (ax + 10) + ' ' + ay2 + ', ' + (ax + 1) + ' ' + ay2 + '" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>');
+        var si = rowLineages.indexOf(SL);
+        if (si >= 0) {
+          var ax = px(L.end + 1);
+          var ay1 = y + (rowH - 10) / 2;
+          var ay2 = top + si * rowH + 5 + (rowH - 10) / 2;
+          out.push('<path d="M' + ax + ' ' + ay1 + ' C ' + (ax + 10) + ' ' + ay1 + ', ' + (ax + 10) + ' ' + ay2 + ', ' + (ax + 1) + ' ' + ay2 + '" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>');
+        }
       }
     });
     out.push('</svg>');
