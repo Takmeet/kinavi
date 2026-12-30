@@ -314,9 +314,15 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 
 /* 狭い画面: 種類ボタンは少し小さく、大タブは2段に */
 @media (max-width: 560px) {
-  .seg label { font-size: 16px; padding: 9px 2px; }
+  /* 種類ボタンは文字数に合わせた幅にする（均等割りだと「生まれ年」が潰れる） */
+  .seg label { flex: 1 1 auto; font-size: 16px; padding: 9px 6px; }
   .main-tabs { flex-wrap: wrap; overflow: visible; }
   .main-tabs button { flex: 1 1 0; padding: 10px 8px; }
   .hint .nw { display: inline-block; }
+  /* クリアは右上に浮かせず、自分の行に置く（種類ボタンと重ならないように） */
+  .input-card > .clear-btn { position: static; display: block; margin: 0 0 10px auto; }
 }
 .nw { white-space: nowrap; }
+
+/* 数字が空のとき: 結果の枠は出さない */
+.no-input #panel-me, .no-input #panel-events { display: none; }

@@ -70,14 +70,14 @@
     slug: 'joho',
     course: '',
     mode: 'ki',       // ki | entry | grad | birth | age
-    value: 13,
+    value: NaN,       // 開いたときは空。#… 付きで開いたときだけ入る
     month: 0,         // 生まれ年・年齢モードの早生まれ/遅生まれ。0 = 未入力, 'early', 'late'
     counting: 'reset', // 期の数え方。'reset' = 学科名が変わるたびに1期から（通算モードは廃止、値は固定）
     pSchool: 'hakodate', // 比べる相手の高専
     pSlug: 'kikai',    // 比べる相手の学科
     pCourse: '',       // 相手のコース（統合学科のとき）
     pMode: 'ki',       // 相手の入力の種類（自分と同じ5通り）
-    pValue: 8,
+    pValue: NaN,
     pMonth: 0
   };
 
@@ -856,6 +856,7 @@
   function render() {
     syncDeptOptions();
     var info = entryInfo();
+    document.body.classList.toggle('no-input', !info);
     if (!info) {
       $('value-hint').textContent = '数字を入れてください';
       $('summary').innerHTML = '';
