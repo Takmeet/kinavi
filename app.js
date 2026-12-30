@@ -537,7 +537,7 @@
     var x0 = s.founded - 1;
     var G = gradYear(Y, state.extra);
     var x1 = Math.max(CURRENT_ENTRY_YEAR, G) + 2;
-    var W = 960, padL = 12, padR = 12, rowH = 42, top = 30, axisH = 44;
+    var W = 960, padL = 12, padR = 12, rowH = 50, top = 30, axisH = 44; // 帯は40px。コースの帯は2行書く
     // コース制の統合学科（生産システム工学科）は自分の段を持たず、各コースを元の学科の帯の後ろに同じ色でつなげる
     function merged(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return c.lineage && s.byId[c.lineage]; })); }
     var rowLineages = s.lineages.filter(function (L) { return !merged(L); });
@@ -561,13 +561,23 @@
       out.push('<text x="' + gx + '" y="' + (top + rows * rowH + 37) + '" text-anchor="middle" font-size="14" style="fill:var(--ink)">' + wareki(yr) + '</text>');
     }
     // 学科の帯
-    function bar(x, w, y, cid, labels) {
-      out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + (rowH - 10) + '" rx="4" style="fill:var(--c-' + cid + ')" opacity="0.9"/>');
+    // 帯と文字。labels は候補を長い順に並べ、幅に入る最初のものを書く。labels2 があれば2行目
+    function barText(x, w, baseline, cid, labels) {
       for (var k = 0; k < labels.length; k++) {
         if (w > labels[k].length * 14 + 12) {
-          out.push('<text x="' + (x + 8) + '" y="' + (y + (rowH - 10) / 2 + 5) + '" font-size="15" font-weight="700" style="fill:var(--c-' + cid + '-ink, #fff)">' + esc(labels[k]) + '</text>');
-          break;
+          out.push('<text x="' + (x + 8) + '" y="' + baseline + '" font-size="15" font-weight="700" style="fill:var(--c-' + cid + '-ink, #fff)">' + esc(labels[k]) + '</text>');
+          return;
         }
+      }
+    }
+    function bar(x, w, y, cid, labels, labels2) {
+      var h = rowH - 10;
+      out.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(w, 2) + '" height="' + h + '" rx="4" style="fill:var(--c-' + cid + ')" opacity="0.9"/>');
+      if (labels2) {
+        barText(x, w, y + 17, cid, labels);
+        barText(x, w, y + 34, cid, labels2);
+      } else {
+        barText(x, w, y + h / 2 + 5, cid, labels);
       }
     }
     rowLineages.forEach(function (L, i) {
@@ -584,8 +594,7 @@
           S.names.forEach(function (n) {
             var from = n.from, to = (n.to === null ? CURRENT_ENTRY_YEAR : n.to) + 1;
             var x = px(from) + 2;
-            var short = n.name.replace(/工学科$/, '');
-            bar(x, px(to) - x, y, L.id, [n.name + ' ' + c.name + ' ' + from + '〜', short + ' ' + c.name + ' ' + from + '〜', short + ' ' + c.name, c.name]);
+            bar(x, px(to) - x, y, L.id, [n.name, n.name.replace(/工学科$/, '')], [c.name + ' ' + from + '〜', c.name]);
           });
         });
       });
