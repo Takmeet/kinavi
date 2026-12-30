@@ -4,7 +4,7 @@
 
 ## 公開（GitHub Pages）
 
-リポジトリ: https://github.com/Takmeet/kosen-life （2026-12-30 時点では非公開）
+リポジトリ: https://github.com/Takmeet/kosen-life （公開）。配信: https://takmeet.github.io/kosen-life/ （期ナビは /ki-converter/）。2026-12-30 に Public 化と Pages（main / root）を有効化済み
 
 構成は Pages の「main ブランチの / (root)」からそのまま配信できる形にしてある。
 
