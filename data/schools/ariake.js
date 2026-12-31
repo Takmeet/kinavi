@@ -3,8 +3,8 @@
 //
 // 確認済み: 1963年4月 機械工学科・電気工学科・工業化学科で開校。1968年4月 建築学科増設。1989年4月 電子情報工学科増設。
 //   1994年4月 工業化学科→物質工学科（改組）。2016年4月 5学科を創造工学科1学科に改組（2系6コース）。
-// コースと旧学科の対応は公式サイトに明記がなく、コース名から対応させた（メカニクス←機械、エネルギー←電気、
-//   情報システム←電子情報、応用化学・環境生命←物質、建築←建築）。環境生命コースは物質工学科の生物系と見て C に付けた。
+// コースと旧学科の対応は公式サイトに明記がない。名前が同じものだけつないだ（情報システム←電子情報、応用化学←物質（旧 工業化学科）、建築←建築）。
+//   メカニクス・エネルギー・環境生命の3コースは旧学科と名前が違うのでつないでいない（機械・電気の行き先は創造工学科とだけ記す）。
 // コースの設置年は沿革に記載がないため、学科と同じ2016年とした（6コース体制は学科紹介ページで確認）。
 // 学科色: 公式に定めたものは確認できなかったので書いていない。
 // 学校紹介の出典（2026-12-31 調査）:
@@ -84,14 +84,14 @@ window.KOSEN_SCHOOLS.ariake = {
       names: [
         { slug: "kikai", name: "機械工学科", from: 1963, to: 2015 }
       ],
-      successor: { lineage: "S", course: "mechanics" }
+      successor: { lineage: "S" }
     },
     {
       id: "E", label: "電気系",
       names: [
         { slug: "denki", name: "電気工学科", from: 1963, to: 2015 }
       ],
-      successor: { lineage: "S", course: "energy" }
+      successor: { lineage: "S" }
     },
     {
       id: "J", label: "電子情報系",
@@ -123,10 +123,10 @@ window.KOSEN_SCHOOLS.ariake = {
       predecessors: ["M", "E", "J", "C", "A"],
       // 環境・エネルギー工学系: エネルギー・応用化学・環境生命 / 人間・福祉工学系: メカニクス・情報システム・建築
       courses: [
-        { slug: "energy", name: "エネルギーコース", lineage: "E" },
+        { slug: "energy", name: "エネルギーコース" },
         { slug: "oyokagaku", name: "応用化学コース", lineage: "C" },
-        { slug: "kankyoseimei", name: "環境生命コース", lineage: "C" },
-        { slug: "mechanics", name: "メカニクスコース", lineage: "M" },
+        { slug: "kankyoseimei", name: "環境生命コース" },
+        { slug: "mechanics", name: "メカニクスコース" },
         { slug: "johosystem", name: "情報システムコース", lineage: "J" },
         { slug: "kenchiku", name: "建築コース", lineage: "A" }
       ]

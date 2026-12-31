@@ -17,6 +17,7 @@
 //   校訓は公式になく（「建学の精神」「教育理念」のみ）motto は書かない。学生数は男女別がないので female なし。
 //   同窓会サイト（https://sites.google.com/a/ktc.ac.jp/dousoukai/ 、近畿大学校友会の同窓会情報に掲載）はログインが必要で外部から見られないので url は書かない。
 //   協力会・振興会の類は公式サイトに見つからず（旧「後援会」の性格は未確認）。
+// 名前が同じコースだけ旧学科につないでいる。都市環境コース←建設システム工学科（旧 土木工学科）は名前が違うのでつないでいない。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.kindai = {
   id: "kindai",
@@ -89,7 +90,7 @@ window.KOSEN_SCHOOLS.kindai = {
         { slug: "doboku", name: "土木工学科", from: 1963, to: 1999 },
         { slug: "kensetsusystem", name: "建設システム工学科", from: 2000, to: 2004, change: "改称" }
       ],
-      successor: { lineage: "S", course: "toshikankyo" }
+      successor: { lineage: "S" }
     },
     {
       id: "S", label: "総合システム工学系",
@@ -102,7 +103,7 @@ window.KOSEN_SCHOOLS.kindai = {
         { slug: "kikaisystem", name: "機械システムコース", lineage: "M" },
         { slug: "denkidenshi", name: "電気電子コース", lineage: "E" },
         { slug: "seigyojoho", name: "制御情報コース", formerName: "情報コミュニケーションコース", renamed: 2015 },
-        { slug: "toshikankyo", name: "都市環境コース", lineage: "Z" }
+        { slug: "toshikankyo", name: "都市環境コース" }
       ]
     }
   ]

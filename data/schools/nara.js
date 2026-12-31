@@ -9,6 +9,7 @@
 // 補足: 1964年開校時の機械工学科は2学級で、1990年に機械工学科1学級と電子制御工学科1学級に改組（公式沿革）。
 //       1987〜1989年度入学生の機械工学科には「機械設計」「機械システム」のコース制があった（公式沿革。短期間なので courses には入れていない）。
 // 学科色: 公式に定められていることが確認できなかったので書いていない。
+// 名前が同じコースだけ旧学科につないでいる。ロボティクス情報コース←電子制御工学科は名前が違うのでつないでいない。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.nara = {
   id: "nara",
@@ -78,7 +79,7 @@ window.KOSEN_SCHOOLS.nara = {
         { slug: "denshiseigyo", name: "電子制御工学科", from: 1990, to: 2026, verified: false }
       ],
       predecessors: ["M"],
-      successor: { lineage: "S", course: "roboticsjoho" }
+      successor: { lineage: "S" }
     },
     {
       id: "S", label: "システムデザイン工学系",
@@ -89,7 +90,7 @@ window.KOSEN_SCHOOLS.nara = {
       courses: [
         { slug: "kikaijoho", name: "機械情報コース", lineage: "M" },
         { slug: "denkidenshijoho", name: "電気電子情報コース", lineage: "E" },
-        { slug: "roboticsjoho", name: "ロボティクス情報コース", lineage: "SC" }
+        { slug: "roboticsjoho", name: "ロボティクス情報コース" }
       ]
     },
     {

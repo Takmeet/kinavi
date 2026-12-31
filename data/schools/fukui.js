@@ -6,6 +6,7 @@
 // 5系（機械系・電気電子系・情報系・材料・生物系・都市・建築系）を courses に置き、旧学科と対応付けた。
 // 9コース（情報系以外の4系に「専門探究コース」「情報融合コース」、情報系に「コンピュータサイエンスコース」）は2年後期に選ぶ系内の区分なので入れていない。
 // 未確認点: 学科色は公式に確認できなかったため書いていない。
+// 名前が同じ系だけ旧学科につないでいる。材料・生物系←物質工学科（旧 工業化学科）は名前が違うのでつないでいない。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.fukui = {
   id: "fukui",
@@ -83,7 +84,7 @@ window.KOSEN_SCHOOLS.fukui = {
         { slug: "kogyokagaku", name: "工業化学科", from: 1965, to: 1994 },
         { slug: "busshitsu", name: "物質工学科", from: 1995, to: 2025, change: "改組" }
       ],
-      successor: { lineage: "F", course: "zairyoseibutsu" }
+      successor: { lineage: "F" }
     },
     {
       id: "Z", label: "土木系",
@@ -103,7 +104,7 @@ window.KOSEN_SCHOOLS.fukui = {
         { slug: "kikai", name: "機械系", lineage: "M" },
         { slug: "denkidenshi", name: "電気電子系", lineage: "E" },
         { slug: "joho", name: "情報系", lineage: "J" },
-        { slug: "zairyoseibutsu", name: "材料・生物系", lineage: "C" },
+        { slug: "zairyoseibutsu", name: "材料・生物系" },
         { slug: "toshikenchiku", name: "都市・建築系", lineage: "Z" }
       ]
     }

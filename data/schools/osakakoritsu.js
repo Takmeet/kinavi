@@ -12,6 +12,7 @@
 //       courses の from/to は入学年度。現行の4コース（2022〜）は旧5学科と1対1に対応しないので lineage は付けていない。
 //       校名: 大阪府立工業高等専門学校（1963〜2010年度入学）→ 大阪府立大学工業高等専門学校（2011〜2021）→ 大阪公立大学工業高等専門学校（2022〜）。
 // 学科色: 公式に定められていることが確認できなかったので書いていない。
+// 旧学科の行き先コース（successor の course）は名前が同じものだけ。メカトロニクス←システム制御、環境都市システム←建設工学科 は名前が違うので course を付けていない。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.osakakoritsu = {
   id: "osakakoritsu",
@@ -78,7 +79,7 @@ window.KOSEN_SCHOOLS.osakakoritsu = {
       names: [
         { slug: "systemseigyo", name: "システム制御工学科", from: 1991, to: 2004 }
       ],
-      successor: { lineage: "S", course: "mechatronics" }
+      successor: { lineage: "S" }
     },
     {
       id: "C", label: "化学系",
@@ -93,7 +94,7 @@ window.KOSEN_SCHOOLS.osakakoritsu = {
         { slug: "doboku", name: "土木工学科", from: 1964, to: 1990, verified: false },
         { slug: "kensetsu", name: "建設工学科", from: 1991, to: 2004, change: "改称" }
       ],
-      successor: { lineage: "S", course: "kankyotoshisystem" }
+      successor: { lineage: "S" }
     },
     {
       id: "S", label: "総合工学システム系",

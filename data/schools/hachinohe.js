@@ -6,6 +6,7 @@
 // 電気工学科→電気情報工学科（平成17年）は公式が「改組」と書いているのでそれに従う。
 // 産業システム工学科の各コースと旧学科の対応は公式に明記がなく、名称から対応づけた。
 // 学科色は公式に確認できなかったので書いていない。
+// 名前が同じコースだけ旧学科につないでいる。マテリアル・バイオ工学コース←物質工学科は名前が違うのでつないでいない（物質工学科の行き先は産業システム工学科とだけ記す）。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.hachinohe = {
   id: "hachinohe",
@@ -79,7 +80,7 @@ window.KOSEN_SCHOOLS.hachinohe = {
         { slug: "kogyokagaku", name: "工業化学科", from: 1963, to: 1990 },
         { slug: "busshitsu", name: "物質工学科", from: 1991, to: 2014, change: "改組" }
       ],
-      successor: { lineage: "S", course: "materialbio" }
+      successor: { lineage: "S" }
     },
     {
       id: "Z", label: "土木系",
@@ -99,7 +100,7 @@ window.KOSEN_SCHOOLS.hachinohe = {
         // 2015〜2020年度入学は「機械システムデザインコース」。令和3年（2021年）に機械・医工学コースへ名称変更
         { slug: "kikaiiko", name: "機械・医工学コース", lineage: "M", formerName: "機械システムデザインコース", renamed: 2021 },
         { slug: "denkijoho", name: "電気情報工学コース", lineage: "E" },
-        { slug: "materialbio", name: "マテリアル・バイオ工学コース", lineage: "C" },
+        { slug: "materialbio", name: "マテリアル・バイオ工学コース" },
         { slug: "kankyotoshikenchiku", name: "環境都市・建築デザインコース", lineage: "Z" }
       ]
     }

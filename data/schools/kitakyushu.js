@@ -5,7 +5,7 @@
 //   1989年4月 機械工学科（2学級）を機械工学科と制御情報工学科に分離・改組。1998年4月 化学工学科→物質化学工学科（改組）。
 //   2002年4月 電気工学科→電気電子工学科（名称変更）。2015年4月 5学科を生産デザイン工学科1学科5コースに改組。
 // コースと旧学科の対応は公式サイトに明記がなく、コース名から対応させた。機械創造システム←機械、電気電子←電気電子、
-//   物質化学←物質化学 は名称が一致。知能ロボットシステム←電子制御、情報システム←制御情報 は名称からの推定。
+//   物質化学←物質化学 は名称が一致。情報システム←制御情報 は「情報」が共通。知能ロボットシステム←電子制御 は名前が違うのでつないでいない。
 // 学科色: 公式に定めたものは確認できなかったので書いていない。
 //
 // 学校紹介の出典（2026-12-31 確認）:
@@ -101,7 +101,7 @@ window.KOSEN_SCHOOLS.kitakyushu = {
       names: [
         { slug: "denshiseigyo", name: "電子制御工学科", from: 1987, to: 2014 }
       ],
-      successor: { lineage: "S", course: "chinorobot" }
+      successor: { lineage: "S" }
     },
     {
       id: "J", label: "制御情報系",
@@ -118,7 +118,7 @@ window.KOSEN_SCHOOLS.kitakyushu = {
       predecessors: ["M", "E", "C", "D", "J"],
       courses: [
         { slug: "kikaisozo", name: "機械創造システムコース", lineage: "M" },
-        { slug: "chinorobot", name: "知能ロボットシステムコース", lineage: "D" },
+        { slug: "chinorobot", name: "知能ロボットシステムコース" },
         { slug: "denkidenshi", name: "電気電子コース", lineage: "E" },
         { slug: "johosystem", name: "情報システムコース", lineage: "J" },
         { slug: "busshitsukagaku", name: "物質化学コース", lineage: "C" }
