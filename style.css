@@ -79,6 +79,12 @@ h3 { font-size: 18px; margin: 22px 0 8px; font-weight: 700; color: var(--muted);
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* 高専を選ぶ（いちばん最初の操作なので入力カードの上に独立して置く） */
+.school-pick { display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+.school-pick label { font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.school-pick select { flex: 1; min-width: 0; font-size: 19px; font-weight: 700; }
+@media (max-width: 560px) { .school-pick { flex-direction: column; align-items: stretch; gap: 6px; } }
+
 /* 入力 */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
 .grid-2 + .grid-2 { margin-top: 14px; }
@@ -315,3 +321,28 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 
 /* 数字が空のとき: 結果の枠は出さない */
 .no-input #panel-me, .no-input #panel-events { display: none; }
+
+/* 学校紹介 */
+.school-card { padding: 0; }
+.school-card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-size: 20px; font-weight: 700; color: var(--ink); }
+.school-card > summary::-webkit-details-marker { display: none; }
+.school-card > summary .school-name { flex: 1; }
+.school-card > summary .toggle-hint { font-size: 16px; font-weight: 500; color: var(--accent); white-space: nowrap; }
+.school-card > summary .toggle-hint::before { content: '▸ '; }
+.school-card[open] > summary .toggle-hint::before { content: '▾ '; }
+.school-card > summary:hover { background: var(--surface-2); }
+.school-card > #school-body { padding: 0 20px 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.school-card .school-en { margin: 0 0 10px; font-size: 17px; color: var(--muted); }
+.school-card .facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 18px; }
+.school-card .facts > div { display: contents; }
+.school-card .facts dt { font-weight: 700; color: var(--ink); }
+.school-card .facts dd { margin: 0; }
+.school-card .facts a { margin-right: 4px; }
+.school-card .former + .former { margin-top: 6px; }
+.school-card .sub { font-size: 16px; color: var(--muted); }
+.school-card .school-url { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 17px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.school-card .copy-done { color: var(--muted); }
+@media (max-width: 560px) {
+  .school-card .facts { grid-template-columns: 1fr; gap: 2px; }
+  .school-card .facts dt { margin-top: 8px; }
+}

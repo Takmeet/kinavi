@@ -31,6 +31,26 @@
     var lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     return lum > 0.5 ? '#1d1d1f' : '#fff';
   }
+  // 学科名のジャンルごとの色（学校データに color がないとき）。上から順に最初に合ったもの
+  var GENRES = [
+    [/商船|航海|機関学科/, '#1f3f8f'],                       // 商船系 紺
+    [/建築/, '#c2566e'],                                     // 建築 えんじ
+    [/土木|建設|環境都市|都市|社会基盤|環境・建設|インフラ/, '#d1382d'], // 土木系 赤
+    [/化学|物質|生物|バイオ|材料|金属|環境材料/, '#f2c200'],   // 化学・材料系 黄
+    [/制御/, '#1f9e8e'],                                     // 制御系 青緑
+    [/経営|流通|ビジネス|マネジメント/, '#5b8a72'],           // 経営・流通系 灰緑
+    [/デザイン学科|ビジュアル|工業意匠|印刷|グラフィック/, '#b5356f'], // デザイン系 桃
+    [/情報|メディア|コンピュータ|データ|AI|ソフト/, '#3fb0e0'], // 情報系 水色
+    [/電気/, '#7a4fc2'],                                     // 電気系 紫
+    [/電子|電波|通信|半導体/, '#2f6fb5'],                     // 電子・通信系 青
+    [/機械|ロボ|メカ|エネルギー/, '#2f8a4c'],                 // 機械系 緑
+    [/航空/, '#5b6b7a'],                                     // 航空 灰青
+    [/総合|創造|生産|ものづくり|未来|ソーシャル|国際|グローバル|理工|工学科$/, '#e08a1f'] // 統合学科など 橙
+  ];
+  function genreColor(text) {
+    for (var i = 0; i < GENRES.length; i++) if (GENRES[i][0].test(text)) return GENRES[i][1];
+    return null;
+  }
   var coloredSchool = null;
   function applySchoolColors(s) {
     if (coloredSchool === s.id) return;
@@ -41,7 +61,9 @@
     function colorOf(L, depth) {
       if (resolved[L.id]) return resolved[L.id];
       var c = L.color;
-      // 旧学科1つを引き継いだ系統（改組後の学科）は旧学科と同じ色
+      // 色の指定がなければ学科名のジャンルで（最後の名前 → 最初の名前 → 系統の名前の順に見る）
+      if (!c) { var ns = L.names; c = genreColor(ns[ns.length - 1].name) || genreColor(ns[0].name) || genreColor(L.label || ''); }
+      // それでも決まらず、旧学科1つを引き継いだ系統なら旧学科と同じ色
       if (!c && L.predecessors && L.predecessors.length === 1 && byId[L.predecessors[0]] && depth < 5) c = colorOf(byId[L.predecessors[0]], depth + 1);
       if (!c) c = PALETTE[(used++) % PALETTE.length];
       resolved[L.id] = c;
@@ -126,8 +148,9 @@
   }
 
   /* ---------- 状態 ---------- */
+  var DEFAULT_SCHOOL = 'hakodate';   // 何も付けずに開いたときの高専
   var state = {
-    school: 'hakodate',
+    school: DEFAULT_SCHOOL,
     slug: 'kikai',   // 開いたときは一番歴史の長い機械工学科
     course: '',
     mode: 'ki',       // ki | entry | grad | birth | age
@@ -269,21 +292,43 @@
   function partnerSchool() { return prepare(SCHOOLS[state.pSchool] || SCHOOLS[state.school]); }
 
   // Y を渡すと、その年に入学できた学科だけを並べる（年が分かっている入力のとき）
+  // 学科の選択肢。年が決まっていればその年にあった学科だけ（系統ごと）。年が決まっていない（期モード）ときは
+  // 「いまの学科」と「以前の学科」に分け、統合校の以前の学科はキャンパス（系統 label の「（名取）」）ごとに分ける
   function fillDeptOptions(sel, s, Y) {
     sel.innerHTML = '';
     var count = 0;
-    s.lineages.forEach(function (L) {
-      var g = document.createElement('optgroup');
-      g.label = L.label;
-      L.names.forEach(function (n) {
-        if (Y != null && !(Y >= n.from && (n.to === null || Y <= n.to))) return;
-        var o = document.createElement('option');
-        o.value = n.slug;
-        o.textContent = (Y != null) ? n.name : n.name + '（' + n.from + '〜' + (n.to === null ? '' : n.to + '年入学') + '）';
-        g.appendChild(o);
-        count++;
+    function opt(n) {
+      var o = document.createElement('option');
+      o.value = n.slug;
+      o.textContent = (Y != null) ? n.name : n.name + '（' + n.from + '〜' + (n.to === null ? '' : n.to + '年入学') + '）';
+      count++;
+      return o;
+    }
+    function group(label) { var g = document.createElement('optgroup'); g.label = label; return g; }
+    if (Y != null) {
+      s.lineages.forEach(function (L) {
+        var g = group(L.label);
+        L.names.forEach(function (n) { if (Y >= n.from && (n.to === null || Y <= n.to)) g.appendChild(opt(n)); });
+        if (g.children.length) sel.appendChild(g);
       });
-      if (g.children.length) sel.appendChild(g);
+      return count;
+    }
+    var now = group('いまの学科'), olds = {}, oldOrder = [];
+    s.lineages.forEach(function (L) {
+      var m = /（(.+?)）\s*$/.exec(L.label);
+      var campus = m ? m[1] : '';
+      L.names.forEach(function (n) {
+        if (n.to === null) { now.appendChild(opt(n)); return; }
+        var k = campus ? '以前の学科（' + campus + '）' : '以前の学科';
+        if (!olds[k]) { olds[k] = []; oldOrder.push(k); }
+        olds[k].push(n);
+      });
+    });
+    if (now.children.length) sel.appendChild(now);
+    oldOrder.forEach(function (k) {
+      var g = group(k);
+      olds[k].sort(function (a, b) { return b.from - a.from; }).forEach(function (n) { g.appendChild(opt(n)); });
+      sel.appendChild(g);
     });
     return count;
   }
@@ -508,6 +553,7 @@
     var start = Y * 12 + 3, end = gradYear(Y, state.extra) * 12 + 2; // 月を通し番号に（4月=3）
     function ym(str) { var a = str.split('-'); return parseInt(a[0], 10) * 12 + (parseInt(a[1], 10) - 1); }
     return (s.principals || []).filter(function (p) {
+      if (!p.from) return false;   // 就任年月が未確認の校長は在学中判定に使わない
       var a = ym(p.from), b = p.to ? ym(p.to) : Infinity;
       return a <= end && b >= start;
     }).map(function (p) {
@@ -589,6 +635,117 @@
     return out;
   }
 
+  /* ---------- 学校紹介 ---------- */
+  // "YYYY-MM" の年。未確認（null）なら空文字
+  function yearOf(v) { return v ? String(v).split('-')[0] : ''; }
+  // 旧校の期間が重なっていれば統合校（同時に2校あった）。順に並ぶだけなら改称
+  function isMergedSchool(s) {
+    var f = s.formerNames || [];
+    for (var i = 0; i < f.length; i++) for (var j = i + 1; j < f.length; j++) {
+      if (f[i].from <= f[j].to && f[j].from <= f[i].to) return true;
+    }
+    return false;
+  }
+  // この高専だけを開く期ナビのURL（#<id>）
+  function schoolUrl(s) { return location.origin + location.pathname + '#' + s.id; }
+  function schoolCardHtml(s) {
+    var rows = [];   // [見出し, HTML]
+    function a(url, label) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>'; }
+    var en = s.nameEnFormer || s.nameEn || '';
+    var enLine = en ? esc(en) + (s.abbrEn ? '（' + esc(s.abbrEn) + '）' : '') : (s.abbrEn ? esc(s.abbrEn) : '');
+    rows.push(['開校', yearJa(s.founded) + '、開校から' + (CURRENT_ENTRY_YEAR - s.founded) + '年']);
+    // 統合校（旧校の期間が重なる: 仙台・富山・香川・熊本・都立産技）は「統合前」として旧校ごとに1行（旧校名、期間、英語名、初代校長）。
+    // 改称だけの学校（平→福島、金沢→国際、育英→サレジオ、熊野→近大、六甲→神戸市立、府立→府大→大阪公立大）は「旧校名」として並べる
+    var merged = isMergedSchool(s);
+    if (s.formerNames && s.formerNames.length) {
+      var enOld = {};
+      (s.nameEnFormerSchools || []).forEach(function (x) { enOld[x.school] = x; });
+      var lines = s.formerNames.map(function (f) {
+        var key = f.short || f.name;
+        var line = '<b>' + esc(f.name) + '</b>（' + f.from + '〜' + f.to + '年入学）';
+        var e = enOld[key];
+        if (e && e.nameEn) line += '<br><span class="sub">' + esc(e.nameEn) + (e.abbrEn ? '（' + esc(e.abbrEn) + '）' : '') + '</span>';
+        var pf = (s.principals || []).filter(function (p) { return p.school === key; })[0];
+        if (pf) line += '<br><span class="sub">初代校長 ' + esc(pf.name) + (yearOf(pf.from) ? '（' + yearOf(pf.from) + '年〜）' : '') + '</span>';
+        return '<div class="former">' + line + '</div>';
+      });
+      var mergedFrom = Math.max.apply(null, s.formerNames.map(function (f) { return f.to; })) + 1;
+      rows.push([merged ? '統合前' : '旧校名', lines.join('') + '<div class="former sub">' + mergedFrom + '年入学生から' + esc(s.short) + '</div>']);
+    }
+    if (s.motto) rows.push(['校訓', s.motto]);
+    var pr = s.principals || [];
+    if (pr.length) {
+      // 初代 ○○（1962年〜）　現在 第11代 ○○（2025年〜、2026年12月現在）。代数は歴代が途切れなくそろっているときだけ
+      var main = pr.filter(function (p) { return !p.school; });
+      function ym(v) { var a = v.split('-'); return parseInt(a[0], 10) * 12 + (parseInt(a[1], 10) - 1); }
+      // 開校前に就任した初代（沖縄: 2002年就任・2004年開校）や、高専化前からの通算（鳥羽商船: 1881年〜）も途切れていなければ代数を数える
+      var firstYear = main.length && main[0].from ? parseInt(yearOf(main[0].from), 10) : null;
+      // 高知は私立の1962年開校・1963年国立移管で、歴代は国立の初代から数えるので +1 まで許す
+      var complete = main.length > 0 && firstYear !== null && (merged ? firstYear <= Math.max.apply(null, s.formerNames.map(function (f) { return f.to; })) + 1 : firstYear <= s.founded + 1);
+      for (var i = 1; i < main.length && complete; i++) {
+        if (!main[i].from) { complete = false; break; }
+        // 空位（鳥羽商船 1893〜1895 など）は3年まで許す。それより開いていれば歴代が抜けているとみなす
+        if (!main[i - 1].to || ym(main[i].from) - ym(main[i - 1].to) > 36 || ym(main[i].from) < ym(main[i - 1].to) - 1) complete = false;
+      }
+      var t = [];
+      // 先頭が本当に初代のときだけ「初代」と書く（米子のように現職しか分かっていない校は現在だけ）
+      var mergedFrom0 = merged ? Math.max.apply(null, s.formerNames.map(function (f) { return f.to; })) + 1 : null;
+      var hasFirst = !!main[0] && firstYear !== null && (merged ? firstYear <= mergedFrom0 : firstYear <= s.founded + 1);
+      if (hasFirst) t.push((merged ? '統合後の初代 ' : '初代 ') + main[0].name + '（' + firstYear + '年〜' + (firstYear < s.founded - 2 ? '、高専になる前から通算' : '') + '）');
+      var cur = main.filter(function (p) { return p.to === null; }).pop();
+      if (cur && (!hasFirst || cur !== main[0])) {
+        var asOf = s.principalsAsOf ? s.principalsAsOf.split('-') : null;
+        var curFrom = yearOf(cur.from);
+        // principalsFirstOrdinal: 一覧の先頭が第何代か（サレジオは1934年の前身校から数えるので高専開校時の校長が第7代）
+        var ordinal = main.length + ((s.principalsFirstOrdinal || 1) - 1);
+        t.push('現在 ' + (complete ? '第' + ordinal + '代 ' : '') + cur.name + '（' + (curFrom ? curFrom + '年〜' : '') +
+          (asOf ? (curFrom ? '、' : '') + asOf[0] + '年' + parseInt(asOf[1], 10) + '月現在' : '') + '）');
+      }
+      if (t.length) rows.push(['校長', t.join('　')]);
+    }
+    // students（学生数）と dorms（学生寮）はデータにあっても出さない（2026-12-31 ユーザー判断）
+    // リンク列: 公式サイト・教職員一覧・同窓会・協力会 の4つだけ（沿革や学科紹介は出さない。出典として脚注には残る）
+    var byLabel = {};
+    (s.links || []).forEach(function (l) { byLabel[l.label] = l; });
+    var links = [];
+    ['公式サイト', '教職員一覧'].forEach(function (k) { if (byLabel[k]) links.push(a(byLabel[k].url, k)); });
+    [].concat(s.alumni || []).forEach(function (al) { if (al && al.name) links.push(al.url ? a(al.url, al.name) : esc(al.name)); });
+    if (s.supporters && s.supporters.name) links.push(s.supporters.url ? a(s.supporters.url, s.supporters.name) : esc(s.supporters.name));
+    if (links.length) rows.push(['リンク', links.join('　')]);
+
+    return (enLine ? '<p class="school-en">' + enLine + '</p>' : '') +
+      '<dl class="facts">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + nowrapNums(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<p class="school-url"><button type="button" class="ghost" id="copy-school-url" data-url="' + esc(schoolUrl(s)) + '">' + esc(s.short) + 'の期ナビのリンクをコピー</button> <span class="copy-done" id="copy-done" aria-live="polite"></span></p>';
+  }
+  // 学校紹介は折りたたみ。学校だけで開いたとき（入力なし）は開いて見せ、入力が入ったら閉じる。手で開け閉めしたあとは触らない
+  var schoolCardTouched = false, schoolCardKey = null;
+  function renderSchoolCard(s, hasInput) {
+    var d = $('school-card');
+    $('school-summary').innerHTML = '<span class="school-name">' + esc(s.name) + '</span><span class="toggle-hint">学校紹介</span>';
+    $('school-body').innerHTML = schoolCardHtml(s);
+    var key = s.id + ':' + (hasInput ? 'in' : 'none');
+    if (key !== schoolCardKey) {
+      schoolCardKey = key;
+      if (!schoolCardTouched) { settingOpen = true; d.open = !hasInput; settingOpen = false; }
+    }
+  }
+  var settingOpen = false;
+  $('school-card').addEventListener('toggle', function () { if (!settingOpen) schoolCardTouched = true; });
+  // コピーボタン（カードは描き直されるので、カード側で受ける）
+  $('school-card').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#copy-school-url');
+    if (!b) return;
+    var url = b.getAttribute('data-url'), done = $('copy-done');
+    function ok() { done.textContent = 'コピーしました'; setTimeout(function () { done.textContent = ''; }, 2500); }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (x) { done.textContent = url; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, fallback);
+    else fallback();
+  });
+
   /* ---------- 描画 ---------- */
   // 数字とその単位（42期・29年後・2003年・4月）の間で折り返さない
   function nowrapNums(h) {
@@ -637,8 +794,9 @@
     var W = Math.max(960, (x1 - x0) * 18 + padL + padR); // 1年18px。画面より広ければ横スクロール（縮小はしない）
     // コース制の統合学科（生産システム工学科など）: 旧学科に対応する（lineage のある）コースは、元の学科の帯の後ろに同じ色でつなげる。
     // 全コースに対応があれば統合学科の段は作らない。対応のないコースがあれば統合学科の段も残す
-    function hasMapped(L) { return !!(L.courses && L.courses.some(function (c) { return c.lineage && s.byId[c.lineage]; })); }
-    function allMapped(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return c.lineage && s.byId[c.lineage]; })); }
+    function courseLineages(c) { var v = c.lineage; return (v ? [].concat(v) : []).filter(function (id) { return !!s.byId[id]; }); }
+    function hasMapped(L) { return !!(L.courses && L.courses.some(function (c) { return courseLineages(c).length > 0; })); }
+    function allMapped(L) { return !!(L.courses && L.courses.length && L.courses.every(function (c) { return courseLineages(c).length > 0; })); }
     var rowLineages = s.lineages.filter(function (L) { return !allMapped(L); });
     var mergedLineages = s.lineages.filter(hasMapped);
     var rows = rowLineages.length;
@@ -696,7 +854,7 @@
       mergedLineages.forEach(function (S) {
         var groups = {}, order = [];
         S.courses.forEach(function (c) {
-          if (c.lineage !== L.id) return;
+          if (courseLineages(c).indexOf(L.id) < 0) return;
           var from = c.from || S.names[0].from;
           var to = (c.to !== undefined && c.to !== null) ? c.to : S.end;
           var key = from + ':' + to;
@@ -1030,6 +1188,13 @@
   }
 
 
+  // URL の # 部分。空なら # を消す（既定の学校・入力なしのときは何も付けない）
+  function setHash(h) {
+    try {
+      if (h) { if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h); }
+      else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) { /* ignore */ }
+  }
   function render() {
     syncDeptOptions();
     var info = entryInfo();
@@ -1038,13 +1203,14 @@
     applySchoolColors(s0);
     $('school-eyebrow').textContent = s0.name;
     document.title = '期ナビ ' + s0.short;
+    renderSchoolCard(s0, !!info);
     if (!info) {
       $('value-hint').textContent = '数字を入れてください';
       $('summary').innerHTML = '';
       ['rows', 'rows-senior', 'rows-junior', 'timeline', 'events'].forEach(function (id) { $(id).innerHTML = ''; });
       $('contest-summary').hidden = true;
       $('compare-out').innerHTML = '<p class="hint">自分の情報を入れると比べられます。</p>';
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      setHash(state.school === DEFAULT_SCHOOL ? '' : state.school);
       return;
     }
     var Y = info.Y;
@@ -1066,11 +1232,7 @@
     renderCompare(Y);
     renderTimeline(Y);
     renderEvents(Y);
-    var h = hashFor(Y);
-    try {
-      if (h) history.replaceState(null, '', '#' + h);
-      else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    } catch (e) { /* ignore */ }
+    setHash(hashFor(Y) || (state.school === DEFAULT_SCHOOL ? '' : state.school));
     var links = $('school-links');
     if (links) {
       links.hidden = !(s.links && s.links.length);
@@ -1093,7 +1255,10 @@
     var id = this.value, sel = this;
     ensureSchool(id, function (ok) {
       if (!ok) { sel.value = state.school; return; }
+      // 高専を変えたら数字・早生まれ・留年は空にして入力を待つ（期も年齢も学校ごとに意味が変わる）。種類はそのまま
       state.school = id; state.slug = ''; state.course = '';
+      state.value = NaN; state.month = 0; state.extra = 0;
+      $('value').value = ''; $('month').value = '0'; $('extra').value = '0';
       buildDeptSelect(); applyModeToInput(); render();
     });
   });
@@ -1150,6 +1315,8 @@
     ensureSchool(id, function (ok) {
       if (!ok) { sel.value = state.pSchool; return; }
       state.pSchool = id; state.pSlug = ''; state.pCourse = '';
+      state.pValue = NaN; state.pMonth = 0; state.pExtra = 0;
+      $('p-value').value = ''; $('p-month').value = '0'; $('p-extra').value = '0';
       buildPartnerDeptSelect(); applyPartnerInput(); render();
     });
   });
@@ -1197,6 +1364,8 @@
   /* ---------- 初期化 ---------- */
   function readHash() {
     var h = (location.hash || '').replace(/^#/, '');
+    // #tomakomai だけなら、その高専を選んだ空の入力画面
+    if (/^[a-z]+$/.test(h) && SCHOOLS[h]) { state.school = h; state.slug = ''; state.course = ''; return; }
     var m = /^([a-z]+)-([a-z]+)(?:-([a-z]+))?-(\d+)(?:-r(\d))?(?:-(t))?$/.exec(h);
     if (!m) return;
     if (!SCHOOLS[m[1]]) return;
@@ -1212,7 +1381,7 @@
 
   function init() {
     // #<school>-… で開かれたら、その学校のデータを先に読む
-    var m = /^#([a-z]+)-/.exec(location.hash || '');
+    var m = /^#([a-z]+)(?:-|$)/.exec(location.hash || '');
     var want = (m && LIST_BY_ID[m[1]]) ? m[1] : state.school;
     ensureSchool(want, function () { initWith(); });
   }

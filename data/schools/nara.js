@@ -17,15 +17,45 @@ window.KOSEN_SCHOOLS.nara = {
   type: "国立",
   pref: "奈良県",
   founded: 1964,
+  // 学校紹介（出典: 公式サイト「沿革と組織」（歴代校長の就任日）、校長挨拶、学校概要 R8「学生概況」「学寮」、英語ページ、学校概要（旧版 gaiyouall.pdf の英文）、同窓会サイト）
+  nameEn: "National Institute of Technology (KOSEN), Nara College",
+  nameEnFormer: "Nara National College of Technology",   // 2004年の高専機構化前の英語名（公式 学校概要の沿革英文）
+  abbrEn: "NNCT",                                         // 公式 学校概要（英文）で "The Nara National College of Technology (NNCT)" として使用
+  // motto: 校訓の記載なし。教育理念は「創造の意欲」「幅広い視野」「自律と友愛」の3つ
+  principals: [
+    { name: "八濱義和", from: "1964-04", to: "1974-03" },
+    { name: "小森三郎", from: "1974-04", to: "1982-03" },
+    { name: "櫻井洸", from: "1982-04", to: "1989-03" },
+    { name: "中西義郎", from: "1989-04", to: "1994-03" },
+    { name: "福岡秀和", from: "1994-04", to: "2000-03" },
+    { name: "一岡芳樹", from: "2000-04", to: "2006-03" },
+    { name: "冷水佐壽", from: "2006-04", to: "2011-03" },
+    { name: "谷口研二", from: "2011-04", to: "2016-03" },
+    { name: "後藤景子", from: "2016-04", to: "2023-03" },
+    { name: "近藤科江", from: "2023-04", to: "2026-03" },
+    { name: "江崎修央", from: "2026-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1020, female: 269, asOf: "2026-04-06" },   // 本科計（留学生8名を含む）
+  dorms: ["鳥見寮", "飛鳥寮", "斑鳩寮", "朱雀寮"],
+  alumni: { name: "奈良工業高等専門学校同窓会", url: "https://narakosen-dosokai.com/" },
+  supporters: { name: "奈良工業高等専門学校 地域イノベーションコンソーシアム（NaRIC）", url: "https://www.nara-k.ac.jp/cooperation/innovation/" },   // 趣旨に賛同する企業・個人の会員制組織（公式サイト）
   links: [
     { label: "公式サイト", url: "https://www.nara-k.ac.jp/" },
     { label: "沿革", url: "https://www.nara-k.ac.jp/guide/history/" },
-    { label: "令和9年度入学生からの改組について", url: "https://www.nara-k.ac.jp/feature/others/reorganization/2027notice.html" }
+    { label: "令和9年度入学生からの改組について", url: "https://www.nara-k.ac.jp/feature/others/reorganization/2027notice.html" },
+    { label: "教職員一覧", url: "https://www.nara-k.ac.jp/education/teachingstaff/" }
   ],
   sources: [
     { label: "奈良工業高等専門学校 沿革と組織（公式サイト）", url: "https://www.nara-k.ac.jp/guide/history/" },
     { label: "奈良高専 令和9年度入学生からの改組について（公式サイト）", url: "https://www.nara-k.ac.jp/feature/others/reorganization/2027notice.html" },
-    { label: "奈良高専 2027年度学科再編 案内（公式サイト PDF）", url: "https://www.nara-k.ac.jp/feature/pdf/NitNara2027Reorganization.pdf" }
+    { label: "奈良高専 2027年度学科再編 案内（公式サイト PDF）", url: "https://www.nara-k.ac.jp/feature/pdf/NitNara2027Reorganization.pdf" },
+    { label: "奈良高専 校長挨拶（公式サイト）", url: "https://www.nara-k.ac.jp/guide/principal/" },
+    { label: "奈良高専 学校概要 R8 学生概況（公式サイト PDF）", url: "https://www.nara-k.ac.jp/guide/uploads/16-R8_gakkougaiyo_data.pdf" },
+    { label: "奈良高専 学校概要 R8 学寮（公式サイト PDF）", url: "https://www.nara-k.ac.jp/guide/uploads/13-R8_gakkougaiyo_dormitory.pdf" },
+    { label: "奈良高専 学校概要 R8 沿革概要（公式サイト PDF、英文沿革）", url: "https://www.nara-k.ac.jp/guide/uploads/4-R8_gakkougaiyo_history.pdf" },
+    { label: "奈良高専 学校概要（公式サイト PDF、旧版。英文に Nara National College of Technology (NNCT)）", url: "https://www.nara-k.ac.jp/guide/gaiyouall.pdf" },
+    { label: "奈良高専 English（公式サイト）", url: "https://www.nara-k.ac.jp/guide/english/" }
   ],
   lineages: [
     {

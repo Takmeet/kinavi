@@ -18,6 +18,9 @@ window.KOSEN_SCHOOLS.hakodate = {
   localScope: "函館",   // できごとの地元の種類名（あの頃の絞り込みに出す）
   founded: 1962,
   // region: "hokkaido",  // data/regions.js のキー。北海道のできごとは量が多くなるので今は表示しない（データは regions.js に残す）
+  nameEn: "National Institute of Technology (KOSEN), Hakodate College",   // 令和8年度学校要覧 表紙（R8_01。PDF上は "Technology(KOSEN)," と詰めて組まれている）
+  nameEnFormer: "Hakodate National College of Technology",               // 創立50周年デジタルアーカイブの copyright 表記（公式サイト内）
+  abbrEn: "HNCT",   // 函館高専紀要50巻の論文表記 "National Institute of Technology, Hakodate College (HNCT)"、学生会事務局の公式X @hnct_gakuseikai
   // 校訓・校章（出典: 学校要覧 R8_01）
   motto: "汝が夢を持て 大志を抱け 力強かれ",
   // 歴代校長（公開の役職歴。出典: 学校要覧 R8_04、公式沿革）。from/to は "YYYY-MM"、to が null なら現職
@@ -34,6 +37,11 @@ window.KOSEN_SCHOOLS.hakodate = {
     { name: "阿部恵", from: "2022-04", to: "2025-03" },
     { name: "清水一道", from: "2025-04", to: null }
   ],
+  principalsAsOf: "2026-12",   // 公式「校長より」で現職を確認
+  students: { total: 920, female: 222, asOf: "2026-05-01" },   // 公式「学生状況（令和8年5月1日現在）」本科合計 920（うち女子 222）。専攻科 38 は含まない
+  dorms: ["春潮寮"],   // 公式「寮生活（春潮寮）」。国際棟も春潮寮の棟
+  alumni: { name: "函館工業高等専門学校同窓会", url: "https://niibari.net/" },   // 同窓会公式サイト（通称 函館高専同窓会）
+  supporters: { name: "函館高専地域連携協力会", url: "https://hakodate-ct-cooperative.jp/" },   // 公式「研究・産学連携 > 函館高専地域連携協力会」からリンク
   // 学校の公式ページへのリンク（教員個人の氏名はデータに持たず、一覧ページへ飛ばす）
   links: [
     { label: "公式サイト", url: "https://www.hakodate-ct.ac.jp/" },
@@ -52,7 +60,16 @@ window.KOSEN_SCHOOLS.hakodate = {
     { label: "英語プレコン 過去の大会", url: "https://sites.google.com/view/precon2025/" },
     { label: "Wikipedia 高専ロボコンの変遷", url: "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B0%82%E3%83%AD%E3%83%9C%E3%82%B3%E3%83%B3%E3%81%AE%E5%A4%89%E9%81%B7" },
     { label: "函館高専 学校要覧（令和8年度）", url: "https://www.hakodate-ct.ac.jp/wp-content/uploads/2026/08/R8_03.pdf" },
-    { label: "函館高専 創立50周年デジタルアーカイブ", url: "https://www.hakodate-ct.ac.jp/50th_anniversary/50th_p3_01.htm" }
+    { label: "函館高専 創立50周年デジタルアーカイブ", url: "https://www.hakodate-ct.ac.jp/50th_anniversary/50th_p3_01.htm" },
+    { label: "函館高専 学校要覧（令和8年度）表紙・目次・学年暦", url: "https://www.hakodate-ct.ac.jp/wp-content/uploads/2026/08/R8_01.pdf" },
+    { label: "函館高専 校長より（公式サイト）", url: "https://www.hakodate-ct.ac.jp/guidance/koucho/" },
+    { label: "函館高専 教育研究情報の公表 学生状況（令和8年5月1日現在）", url: "https://www.hakodate-ct.ac.jp/wp-content/uploads/2026/09/04_gakuseijokyonyugakuteiin-genin_r8.pdf" },
+    { label: "函館高専 寮生活（春潮寮）（公式サイト）", url: "https://www.hakodate-ct.ac.jp/life/dormitory/" },
+    { label: "函館高専 卒業生の皆様へ（公式サイト）", url: "https://www.hakodate-ct.ac.jp/graduate/" },
+    { label: "函館工業高等専門学校同窓会 公式サイト", url: "https://niibari.net/" },
+    { label: "函館高専地域連携協力会（公式サイト）", url: "https://www.hakodate-ct.ac.jp/research/renkei/" },
+    { label: "函館高専地域連携協力会 公式サイト", url: "https://hakodate-ct-cooperative.jp/" },
+    { label: "函館工業高等専門学校紀要 50巻（J-STAGE、HNCT 表記）", url: "https://www.jstage.jst.go.jp/article/hakodatekosen/50/0/50_KJ00010056319/_article/-char/ja/" }
   ],
   lineages: [
     {

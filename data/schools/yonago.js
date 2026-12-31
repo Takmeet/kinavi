@@ -9,6 +9,7 @@
 //   ・総合工学科の5コースと旧学科の対応は公式に明示されていない。名前から明らかな4コースだけ lineage を付け、
 //     情報システムコースは lineage なし（電子制御工学科の行き先は総合工学科とだけ記す）。
 //   ・学科色: 公式ページに「カラーバージョンでは、花びらに、学科のシンボルカラーを用います」とあるが色の指定は見つからず、color は書かない。
+// 学校紹介（2026-12-31 追加）: 初代校長・歴代校長は公式サイトの沿革に氏名がなく見つからないので現職のみ（就任年月も未確認）。学生数は公式の学校要覧が画像PDFで読めず書かない。旧英語名は公式に確認できず nameEnFormerVerified: false（同窓会ドメイン ynct-net.org に YNCT はあるが公式略称としては確認できないので abbrEn は書かない）。教職員一覧は総合工学科スタッフのページをリンクにした。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.yonago = {
   id: "yonago",
@@ -17,15 +18,31 @@ window.KOSEN_SCHOOLS.yonago = {
   type: "国立",
   pref: "鳥取県",
   founded: 1964,
+  nameEn: "National Institute of Technology, Yonago College",
+  nameEnFormer: "Yonago National College of Technology",
+  nameEnFormerVerified: false,
+  principals: [
+    { name: "明石剛二", from: null, to: null, note: "現職。就任年月は公式に未確認" }
+  ],
+  principalsNote: "初代校長・歴代校長は公式サイトで見つからず（現職のみ）",
+  principalsAsOf: "2026-12",
+  dorms: ["高砂寮", "白鳥寮"],
+  alumni: { name: "米子工業高等専門学校同窓会", url: "https://www.ynct-net.org/" },
+  supporters: { name: "米子高専振興協力会", url: "https://www.yonago-k.ac.jp/center/jurisdiction/promotion/" },
   links: [
     { label: "公式サイト", url: "https://www.yonago-k.ac.jp/" },
+    { label: "教職員一覧", url: "https://www.yonago-k.ac.jp/a086/x028/z341/x104/" },
     { label: "沿革", url: "https://www.yonago-k.ac.jp/a058/a059/" },
     { label: "総合工学科", url: "https://www.yonago-k.ac.jp/a086/x028/" }
   ],
   sources: [
     { label: "米子工業高等専門学校 米子高専の沿革・校章等（公式サイト）", url: "https://www.yonago-k.ac.jp/a058/a059/" },
     { label: "米子工業高等専門学校 総合工学科（公式サイト）", url: "https://www.yonago-k.ac.jp/a086/x028/" },
-    { label: "Wikipedia 米子工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E7%B1%B3%E5%AD%90%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 米子工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E7%B1%B3%E5%AD%90%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "米子高専 校長挨拶（公式サイト）", url: "https://www.yonago-k.ac.jp/a058/a060/" },
+    { label: "米子高専 学生寮（公式サイト）", url: "https://www.yonago-k.ac.jp/a112/a254/" },
+    { label: "米子工業高等専門学校同窓会", url: "https://www.ynct-net.org/" },
+    { label: "米子高専振興協力会（公式サイト）", url: "https://www.yonago-k.ac.jp/center/jurisdiction/promotion/" }
   ],
   lineages: [
     {

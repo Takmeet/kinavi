@@ -3,6 +3,7 @@
 //       同「本科紹介」（現行コースと2021年度以前のコース） https://www.ct.omu.ac.jp/courses/
 //
 // 未確認点:
+//   - 初代校長 柴林穂の在任期間は Wikipedia による（公式に歴代校長の一覧なし）→ verified: false。2代〜前職（東健司）までの校長は入れていない。
 //   - 工業化学科・土木工学科の設置年（1964年度入学から）。公式沿革ページには1966年の「工業化学科・土木工学科専門棟完成」はあるが
 //     増設の年月の行が見当たらなかった。Wikipedia では1963年12月25日に増設認可とあり、1964年4月入学からとみられる → verified: false。
 //   - 2005〜2010年度入学生の総合工学システム学科の6コース名。公式沿革は「6コース制」とだけ書いており、コース名は日本生物工学会支部記事と
@@ -23,16 +24,38 @@ window.KOSEN_SCHOOLS.osakakoritsu = {
     { name: "大阪府立工業高等専門学校", short: "府立高専", from: 1963, to: 2010 },
     { name: "大阪府立大学工業高等専門学校", short: "府大高専", from: 2011, to: 2021 }
   ],
+  // 学校紹介（出典: 公式サイト 校長からのメッセージ、データで見る大阪公立大学高専 2025、学校要覧2021（英語名）、同窓会だより、産学連携推進会）
+  nameEn: "Osaka Metropolitan University College of Technology",   // 公式サイトのフッター・公式資料の表記
+  nameEnFormer: "Osaka Prefecture University College of Technology",   // 大阪府立大学工業高等専門学校（2011〜2021年）時代の英語名（公式 学校要覧2021）。大阪府立工業高等専門学校（1963〜2010年）時代の英語名は公式で確認できず
+  abbrEn: "OPUCT",                                                       // 公式 学校要覧2021 で使用（府大高専時代）
+  // motto: 校訓の記載なし（「進取」「実践」「共生」は養成する人材像）
+  // 歴代校長の一覧は公式サイト・学校要覧になし。初代は Wikipedia による（verified: false）。現職は校長からのメッセージ（2025年4月就任と明記）。
+  //   2025年3月までの校長は 東健司（校長からのメッセージの写真キャプション）だが就任年月が分からないので入れていない。
+  principals: [
+    { name: "柴林穂", from: "1963-04", to: "1969-03", verified: false },
+    { name: "秋田成司", from: "2025-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 809, female: 117, asOf: "2025-05-01" },   // 本科1〜5年の計（データで見る大阪公立大学高専 2025「学生数」）
+  // dorms: 学生寮は公式サイトで確認できず。書いていない
+  alumni: { name: "大阪公立大学工業高等専門学校同窓会" },   // 独自サイトなし（同窓会だよりは公式サイト内のPDF）
+  supporters: { name: "大阪公立大学工業高等専門学校産学連携推進会", url: "https://www.ct.omu.ac.jp/suishinkai/" },   // 趣旨に賛同する団体・法人会員の会（会則）
   links: [
     { label: "公式サイト", url: "https://www.ct.omu.ac.jp/" },
     { label: "沿革", url: "https://www.ct.omu.ac.jp/about/outline/history/" },
-    { label: "本科紹介（コース）", url: "https://www.ct.omu.ac.jp/courses/" }
+    { label: "本科紹介（コース）", url: "https://www.ct.omu.ac.jp/courses/" },
+    { label: "教職員一覧", url: "https://www.ct.omu.ac.jp/studies/teachers/staff/" }
   ],
   sources: [
     { label: "大阪公立大学工業高等専門学校 沿革（公式サイト）", url: "https://www.ct.omu.ac.jp/about/outline/history/" },
     { label: "大阪公立大学工業高等専門学校 本科紹介（公式サイト）", url: "https://www.ct.omu.ac.jp/courses/" },
     { label: "Wikipedia 大阪公立大学工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E5%A4%A7%E9%98%AA%E5%85%AC%E7%AB%8B%E5%A4%A7%E5%AD%A6%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
-    { label: "日本生物工学会 関西支部紹介記事（2005年の6コース名、補助）", url: "https://sbj.or.jp/wp-content/uploads/file/sbj/8809_branch_spirit.pdf" }
+    { label: "日本生物工学会 関西支部紹介記事（2005年の6コース名、補助）", url: "https://sbj.or.jp/wp-content/uploads/file/sbj/8809_branch_spirit.pdf" },
+    { label: "大阪公立大学高専 校長からのメッセージ（公式サイト）", url: "https://www.ct.omu.ac.jp/about/message/index.html" },
+    { label: "大阪公立大学高専 データで見る大阪公立大学高専 2025（公式サイト PDF、学生数）", url: "https://www.ct.omu.ac.jp/assets/data2025_kosenVer2.pdf" },
+    { label: "大阪府立大学高専 学校要覧2021（公式サイト PDF、英語名 OPUCT）", url: "https://www.ct.omu.ac.jp/assets/%E9%AB%98%E5%B0%82_%E5%AD%A6%E6%A0%A1%E8%A6%81%E8%A6%A72021.pdf" },
+    { label: "大阪公立大学高専 同窓会だより（公式サイト PDF）", url: "https://www.ct.omu.ac.jp/assets/dousoukai2022.pdf" },
+    { label: "大阪公立大学高専 産学連携推進会 会則（公式サイト PDF）", url: "https://www.ct.omu.ac.jp/suishinkai/assets/kaisoku_2.pdf" }
   ],
   lineages: [
     {

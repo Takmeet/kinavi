@@ -11,6 +11,9 @@
 // 2017年の総合工学科Ⅱ類（ロボティクス・マテリアル環境・機械・エネルギー）は機械システム・電気システムの2学科と1対1に対応しない。
 //   2025年のコース改組（電気電子・マテリアル・機械システム・情報と創造）で名称上の対応ができたので、successor の course はそちらを指している。
 // 学科色: 公式の学校概要PDFに「Ⅰ類」「Ⅱ類」「Ⅲ類」の色指定はあるが具体的な色値は確認できなかったので書いていない。
+// 学校紹介: 英語名・歴代校長・学生数・学生寮・同窓会は公式サイトと公式「学校概要2026」で確認。校訓は公式サイトに見当たらないので書いていない。
+//   英略称 SNCT は公式「高専制度創設50周年記念誌」の寄稿文中の "Sendai National College of Technology (SNCT)" と公式ドメイン sendai-nct.ac.jp による。
+//   宮城高専の英略称（Wikipedia では MNCT）は公式資料で確認できなかったので書いていない。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.sendai = {
   id: "sendai",
@@ -23,9 +26,52 @@ window.KOSEN_SCHOOLS.sendai = {
     { name: "宮城工業高等専門学校", short: "宮城高専", from: 1963, to: 2009 },
     { name: "仙台電波工業高等専門学校", short: "仙台電波高専", from: 1971, to: 2009 }
   ],
+  nameEn: "National Institute of Technology (KOSEN), Sendai College",
+  nameEnFormer: "Sendai National College of Technology",
+  // 旧校の英語名。仙台電波高専の英語名は統合後の仙台高専と同じ "Sendai National College of Technology"（公式英語サイト「History」）
+  nameEnFormerSchools: [
+    { school: "宮城高専", nameEn: "Miyagi National College of Technology" },
+    { school: "仙台電波高専", nameEn: "Sendai National College of Technology", abbrEn: "SNCT" }
+  ],
+  abbrEn: "SNCT",
+  // 歴代校長は公式「学校概要2026」p.12「歴代校長・名誉教授」（令和8年5月1日現在）。氏名の漢字も同資料のまま（斉藤、髙橋、惠介）
+  principals: [
+    { name: "宮城光信", from: "2009-10", to: "2010-03" },
+    { name: "内田龍男", from: "2010-04", to: "2016-03" },
+    { name: "福村裕史", from: "2016-04", to: "2021-03" },
+    { name: "澤田惠介", from: "2021-04", to: "2025-03" },
+    { name: "橋爪秀利", from: "2025-04", to: null },
+    // 旧 宮城工業高等専門学校（初代は昭和38年4月1日の1日のみ）
+    { name: "黒川利雄", from: "1963-04", to: "1963-04", school: "宮城高専" },
+    { name: "鈴木廉三九", from: "1963-04", to: "1976-04", school: "宮城高専" },
+    { name: "河上房義", from: "1976-04", to: "1983-04", school: "宮城高専" },
+    { name: "山口格", from: "1983-04", to: "1989-03", school: "宮城高専" },
+    { name: "矢澤彬", from: "1989-04", to: "1995-03", school: "宮城高専" },
+    { name: "斉藤正三郎", from: "1995-04", to: "2000-03", school: "宮城高専" },
+    { name: "四ツ柳隆夫", from: "2000-04", to: "2007-03", school: "宮城高専" },
+    { name: "宮城光信", from: "2007-04", to: "2009-09", school: "宮城高専" },
+    // 旧 仙台電波工業高等専門学校（1971年の高専化以降）
+    { name: "角川正", from: "1971-04", to: "1974-12", school: "仙台電波高専" },
+    { name: "平原榮治", from: "1975-04", to: "1983-03", school: "仙台電波高専" },
+    { name: "髙橋正", from: "1983-04", to: "1990-03", school: "仙台電波高専" },
+    { name: "山田竹實", from: "1990-04", to: "1997-03", school: "仙台電波高専" },
+    { name: "渡辺英夫", from: "1997-04", to: "2005-03", school: "仙台電波高専" },
+    { name: "宮城光信", from: "2005-04", to: "2009-09", school: "仙台電波高専" }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1422, female: 303, asOf: "2026-05-01" },   // 総合工学科（本科）計。公式「学校概要2026」p.49「学生の定員及び現員」
+  dorms: ["萩花寮（名取）", "松韻寮（広瀬）"],
+  alumni: [
+    { name: "仙台高専同窓会", url: "https://www.sendai-nct.ac.jp/supporter/association/alumni/" },
+    { name: "萩朋会（仙台高専同窓会名取キャンパス総支部）", url: "https://www.sendai-nct.ac.jp/natori/dousou/", school: "宮城高専" },
+    { name: "松韻会（仙台高専同窓会広瀬キャンパス総支部）", url: "http://snct-dosokai.jp/", school: "仙台電波高専" }
+  ],
+  // 企業協力会。平成22年5月に 産業技術振興会（名取・旧宮城高専）と 産学連携テクノネット仙台（広瀬・旧仙台電波高専）が統合（公式サイト「産学連携振興会」）
+  supporters: { name: "仙台高等専門学校産学連携振興会", url: "https://www.sendai-nct.ac.jp/natori/shinkoukai/" },
   links: [
     { label: "公式サイト", url: "https://www.sendai-nct.ac.jp/" },
     { label: "沿革", url: "https://www.sendai-nct.ac.jp/college/history/" },
+    { label: "教職員一覧", url: "https://www.sendai-nct.ac.jp/college/staff/" },
     { label: "学科・専攻科", url: "https://www.sendai-nct.ac.jp/department/" }
   ],
   sources: [
@@ -33,7 +79,18 @@ window.KOSEN_SCHOOLS.sendai = {
     { label: "仙台高等専門学校 学科・専攻科（公式サイト）", url: "https://www.sendai-nct.ac.jp/department/" },
     { label: "仙台高等専門学校 自己評価書（令和5年6月、NIAD）", url: "https://www.niad.ac.jp/storage/006/202403/no6_1_3_jiko_sendai_k_202403.pdf" },
     { label: "Wikipedia 宮城工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E5%AE%AE%E5%9F%8E%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
-    { label: "Wikipedia 仙台電波工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E4%BB%99%E5%8F%B0%E9%9B%BB%E6%B3%A2%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 仙台電波工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E4%BB%99%E5%8F%B0%E9%9B%BB%E6%B3%A2%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "仙台高等専門学校 学校概要2026（公式サイト、歴代校長・学生数・学生寮）", url: "https://www.sendai-nct.ac.jp/wp/wp-content/uploads/2026/07/sendaikosen_gaiyo2026_low-size.pdf" },
+    { label: "仙台高等専門学校 校長からの挨拶（公式サイト）", url: "https://www.sendai-nct.ac.jp/college/greeting/" },
+    { label: "仙台高等専門学校 Message from the President（公式英語サイト、現在の英語名）", url: "https://www.sendai-nct.ac.jp/english/college/message/" },
+    { label: "仙台高等専門学校 History（公式英語サイト、旧校・統合後の英語名）", url: "https://www.sendai-nct.ac.jp/english/college/history/" },
+    { label: "仙台高等専門学校 高専制度創設50周年記念誌（公式サイト、英略称 SNCT）", url: "https://www.sendai-nct.ac.jp/wp/wp-content/uploads/2018/03/112_05_01_50kinenshi.pdf" },
+    { label: "仙台高等専門学校 同窓会（公式サイト）", url: "https://www.sendai-nct.ac.jp/supporter/association/alumni/" },
+    { label: "萩朋会ホームページ（仙台高専同窓会名取キャンパス総支部）", url: "https://www.sendai-nct.ac.jp/natori/dousou/" },
+    { label: "松韻会ホームページ（仙台高専同窓会広瀬キャンパス総支部）", url: "http://snct-dosokai.jp/" },
+    { label: "仙台高等専門学校 教員紹介（公式サイト）", url: "https://www.sendai-nct.ac.jp/college/staff/" },
+    { label: "仙台高等専門学校 産学連携振興会（公式サイト）", url: "https://www.sendai-nct.ac.jp/collaborate/industry-academia/" },
+    { label: "仙台高等専門学校 産学連携振興会 ホームページ", url: "https://www.sendai-nct.ac.jp/natori/shinkoukai/" }
   ],
   lineages: [
     // ---- 旧 宮城工業高等専門学校（名取） ----

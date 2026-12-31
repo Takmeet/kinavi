@@ -12,6 +12,11 @@
 //     （公式沿革では機関学科の改組先は情報工学科）。
 //   ・創造工学科（令和8年4月設置）のコースは基本計画書に「ものづくりコース」のみ記載。情報工学科のコース新設は公式未確認のため入れていない。
 // 学科色: 公式に定まっているか不明のため color は書かない。
+// 学校紹介（2026-12-31 追加。出典は sources）:
+//   歴代校長は公式「沿革」の任命日から（高専設置の昭和42年6月以降。退任日は沿革にないので次代の任命年月を to とした）。
+//   沿革には弓削海員学校（明治34年）以来の校長も載っているが、高専の校長だけを入れた。
+//   英略称は公式・同窓会のどこにも見当たらないので書かない。
+//   教職員一覧は公式サイトの「研究者要覧」（学科別の教員紹介への入口）。
 window.KOSEN_SCHOOLS = window.KOSEN_SCHOOLS || {};
 window.KOSEN_SCHOOLS.yuge = {
   id: "yuge",
@@ -20,18 +25,49 @@ window.KOSEN_SCHOOLS.yuge = {
   type: "国立",
   pref: "愛媛県",
   founded: 1967,
+  nameEn: "National Institute of Technology (KOSEN), Yuge College",
+  nameEnFormer: "Yuge National College of Maritime Technology",
+  motto: "みなぎる気力と，たゆまぬ努力で，めざそう，悔いなき学生生活",
+  principals: [
+    { name: "本荘幸雄", from: "1967-06", to: "1978-04" },
+    { name: "上坂太郎", from: "1978-04", to: "1986-04" },
+    { name: "前田文郎", from: "1986-04", to: "1988-01" },
+    { name: "樽美幸雄", from: "1988-01", to: "1994-04" },
+    { name: "黒澤昭", from: "1994-04", to: "1999-04" },
+    { name: "森田駿樹", from: "1999-04", to: "2002-01" },
+    { name: "西垣和", from: "2002-01", to: "2007-03" },
+    { name: "落合敏邦", from: "2007-03", to: "2012-04" },
+    { name: "木村隆一", from: "2012-04", to: "2017-04" },
+    { name: "井瀬潔", from: "2017-04", to: "2019-04" },
+    { name: "石田邦光", from: "2019-04", to: "2024-04" },
+    { name: "内田誠", from: "2024-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 635, female: 139, asOf: "2026-05-01" },
+  dorms: ["白砂寮"],
+  alumni: { name: "弓削商船高専同窓会", url: "https://yuge-kosen.com/" },
+  supporters: { name: "弓削商船高等専門学校技術振興会（しまなみテクノパートナーズ）", url: "https://www.yuge.ac.jp/yuge-tech/" },
   links: [
     { label: "公式サイト", url: "https://www.yuge.ac.jp/" },
     { label: "沿革", url: "http://www.yuge.ac.jp/school-guide/school_introduction/history" },
     { label: "学科・専攻科", url: "https://www.yuge.ac.jp/subject" },
-    { label: "同窓会", url: "http://www.yuge-kosen.com/" }
+    { label: "同窓会", url: "http://www.yuge-kosen.com/" },
+    { label: "教職員一覧", url: "https://www.yuge.ac.jp/step/researcher" }
   ],
   sources: [
     { label: "弓削商船高等専門学校 沿革（公式サイト）", url: "http://www.yuge.ac.jp/school-guide/school_introduction/history" },
     { label: "弓削商船高等専門学校 学科設置等に関する情報の公表（公式サイト）", url: "https://www.yuge.ac.jp/disclosure/establishment_of_department" },
     { label: "弓削商船高等専門学校 創造工学科 基本計画書（令和7年4月）", url: "https://www.yuge.ac.jp/wp-content/themes/yugekousen/data/download/2025/eod_2504_01.pdf" },
     { label: "弓削商船高等専門学校 商船学科（公式サイト）", url: "https://www.yuge.ac.jp/subject/ship" },
-    { label: "弓削商船高等専門学校 本科入学者選抜（公式サイト）", url: "https://www.yuge.ac.jp/entrance/country" }
+    { label: "弓削商船高等専門学校 本科入学者選抜（公式サイト）", url: "https://www.yuge.ac.jp/entrance/country" },
+    { label: "弓削商船高専 校訓・教育方針・教育目標（公式サイト）", url: "https://www.yuge.ac.jp/school-guide/mission" },
+    { label: "弓削商船高専 校長メッセージ（公式サイト）", url: "https://www.yuge.ac.jp/school-guide/principal" },
+    { label: "弓削商船高専 学生の概況（公式サイト）", url: "https://www.yuge.ac.jp/school-guide/school_introduction/general-condition" },
+    { label: "弓削商船高専 English（公式サイト）", url: "https://www.yuge.ac.jp/en/" },
+    { label: "弓削商船高専 history（公式英語ページ）", url: "https://www.yuge.ac.jp/en/?page_id=27" },
+    { label: "弓削商船高等専門学校同窓会", url: "https://yuge-kosen.com/" },
+    { label: "弓削商船高専 技術振興会（公式サイト）", url: "https://www.yuge.ac.jp/yuge-tech/" },
+    { label: "弓削商船高専 研究者要覧（公式サイト）", url: "https://www.yuge.ac.jp/step/researcher" }
   ],
   lineages: [
     {

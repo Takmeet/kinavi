@@ -15,14 +15,41 @@ window.KOSEN_SCHOOLS.oyama = {
   type: "国立",
   pref: "栃木県",
   founded: 1965,
+  // 学校紹介（出典: 公式サイト 英語ページ・学校長あいさつ・学生寮「青嵐寮」・同窓会・地域連携協力会、学校要覧2026「歴代校長」「在籍者数」）
+  nameEn: "National Institute of Technology (KOSEN), Oyama College",
+  principals: [
+    { name: "島津秀雄", from: "1965-04", to: "1974-09" },
+    { name: "菅野誠", from: "1975-01", to: "1978-03" },
+    { name: "角井宏", from: "1978-04", to: "1986-03" },
+    { name: "德平滋", from: "1986-04", to: "1993-03" },
+    { name: "山口淳三", from: "1993-04", to: "2001-03" },
+    { name: "霜鳥秋則", from: "2001-04", to: "2004-03" },
+    { name: "藤本光宏", from: "2004-04", to: "2009-03" },
+    { name: "苅谷勇雅", from: "2009-04", to: "2014-03" },
+    { name: "大久保惠", from: "2014-04", to: "2020-03" },
+    { name: "堀憲之", from: "2020-04", to: "2025-03" },
+    { name: "鶴見智", from: "2025-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1016, female: 292, asOf: "2026-05-01" },
+  dorms: ["青嵐寮"],
+  alumni: { name: "小山高専同窓会", url: "https://www.oyama-ct.ac.jp/dousoukai/" },
+  supporters: { name: "小山高専地域連携協力会", url: "https://www.oyama-ct.ac.jp/coop_00/" },
   links: [
     { label: "公式サイト", url: "https://www.oyama-ct.ac.jp/" },
     { label: "沿革", url: "https://www.oyama-ct.ac.jp/about/outline/history/" },
-    { label: "学科・専攻科紹介", url: "https://www.oyama-ct.ac.jp/gakka/" }
+    { label: "学科・専攻科紹介", url: "https://www.oyama-ct.ac.jp/gakka/" },
+    { label: "教職員一覧", url: "https://www.oyama-ct.ac.jp/?page_id=104" }
   ],
   sources: [
     { label: "小山工業高等専門学校 沿革（公式サイト）", url: "https://www.oyama-ct.ac.jp/about/outline/history/" },
-    { label: "小山高専 学科・専攻科紹介（公式サイト）", url: "https://www.oyama-ct.ac.jp/gakka/" }
+    { label: "小山高専 学科・専攻科紹介（公式サイト）", url: "https://www.oyama-ct.ac.jp/gakka/" },
+    { label: "小山高専 学校要覧2026 歴代校長・在籍者数（公式PDF）", url: "https://www.oyama-ct.ac.jp/wp-content/uploads/2026/12/yoran2026-2.pdf" },
+    { label: "小山高専 学校長あいさつ（公式サイト）", url: "https://www.oyama-ct.ac.jp/about/greeting/" },
+    { label: "小山高専 English（公式サイト）", url: "https://www.oyama-ct.ac.jp/en/" },
+    { label: "小山高専 学生寮「青嵐寮」（公式サイト）", url: "https://www.oyama-ct.ac.jp/college_life/seiranryou/" },
+    { label: "小山高専 同窓会（公式サイト）", url: "https://www.oyama-ct.ac.jp/dousoukai/" },
+    { label: "小山高専地域連携協力会（公式サイト）", url: "https://www.oyama-ct.ac.jp/coop_00/" }
   ],
   lineages: [
     {

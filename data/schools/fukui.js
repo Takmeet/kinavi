@@ -14,15 +14,45 @@ window.KOSEN_SCHOOLS.fukui = {
   type: "国立",
   pref: "福井県",
   founded: 1965,
+  nameEn: "National Institute of Technology, Fukui College",   // 公式サイト英語ページ
+  nameEnFormer: "Fukui National College of Technology",       // 高専機構化前の英語名。公式サイトには残っていないので論文の所属表記（J-STAGE）で確認
+  // 歴代校長（出典: 公式サイト「沿革」。退任月は後任の就任月で揃えた）。from/to は "YYYY-MM"、to が null なら現職
+  principals: [
+    { name: "内藤敏夫", from: "1965-04", to: "1970-12" },
+    { name: "木村毅一", from: "1970-12", to: "1978-04" },
+    { name: "大谷泰之", from: "1978-04", to: "1986-04" },
+    { name: "丹羽義次", from: "1986-04", to: "1992-03" },
+    { name: "田中茂利", from: "1992-04", to: "1997-04" },
+    { name: "生越久靖", from: "1997-04", to: "2003-03" },
+    { name: "駒井謙治郎", from: "2003-04", to: "2008-04" },
+    { name: "池田大祐", from: "2008-04", to: "2013-04" },
+    { name: "松田理", from: "2013-04", to: "2019-04" },
+    { name: "田村隆弘", from: "2019-04", to: "2023-04" },
+    { name: "長谷川章", from: "2023-04", to: "2026-04" },
+    { name: "上田悦子", from: "2026-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 983, female: 238, asOf: "2026-05-01" },   // 本科。情報公開「入学者数、収容定員、在籍学生数」（令和8年5月1日現在）
+  dorms: ["青武寮"],
+  alumni: { name: "進和会（福井高専同窓会）", url: "http://www.shinwakai-ob.com/" },
+  supporters: { name: "福井高専地域連携アカデミア", url: "https://www.fukui-nct.ac.jp/cooperation/academia/" },
   links: [
     { label: "公式サイト", url: "https://www.fukui-nct.ac.jp/" },
     { label: "沿革", url: "https://www.fukui-nct.ac.jp/information/history/" },
     { label: "学科・専攻科", url: "https://www.fukui-nct.ac.jp/course" },
-    { label: "未来社会デザイン工学科の設置について", url: "https://www.fukui-nct.ac.jp/new-department/" }
+    { label: "未来社会デザイン工学科の設置について", url: "https://www.fukui-nct.ac.jp/new-department/" },
+    { label: "教職員一覧", url: "https://research.kosen-k.go.jp/researcher-list?affiliation=6584" }
   ],
   sources: [
     { label: "福井工業高等専門学校 沿革（公式サイト）", url: "https://www.fukui-nct.ac.jp/information/history/" },
-    { label: "令和8年度からの未来社会デザイン工学科の設置について（公式サイト）", url: "https://www.fukui-nct.ac.jp/new-department/" }
+    { label: "令和8年度からの未来社会デザイン工学科の設置について（公式サイト）", url: "https://www.fukui-nct.ac.jp/new-department/" },
+    { label: "福井工業高等専門学校 あいさつ（公式サイト）", url: "https://www.fukui-nct.ac.jp/information/greeting/" },
+    { label: "福井工業高等専門学校 入学者数、収容定員、在籍学生数（公式サイト 情報公開）", url: "https://www.fukui-nct.ac.jp/wp/wp-content/uploads/2026/10/Students-1.pdf" },
+    { label: "福井工業高等専門学校 学生寮（公式サイト）", url: "https://www.fukui-nct.ac.jp/facility/sd/" },
+    { label: "福井工業高等専門学校 卒業生の方へ（公式サイト、同窓会「進和会」リンク）", url: "https://www.fukui-nct.ac.jp/user_graduate" },
+    { label: "福井高専地域連携アカデミア（公式サイト）", url: "https://www.fukui-nct.ac.jp/cooperation/academia/" },
+    { label: "National Institute of Technology, Fukui College（公式サイト英語ページ）", url: "https://www.fukui-nct.ac.jp/en" },
+    { label: "旧英語名 Fukui National College of Technology の所属表記（J-STAGE）", url: "https://www.jstage.jst.go.jp/article/jssep/23/0/23_135/_article/-char/en" }
   ],
   lineages: [
     {

@@ -10,6 +10,7 @@
 //       都立航空高専 機関別認証評価（試行）報告書 2005（学校の自己評価書の転載: 昭和37年 航空機体工学科・航空原動機工学科・機械工学科で開校、平成元年に航空工学科・機械工学科・電子工学科に改組） https://www.niad.ac.jp/sub_hyouka/ninsyou/hyoukahou/toritukoukuu.pdf
 //
 // 未確認点（公式沿革に学科名の記載がない。verified: false）:
+//   - 旧2校の英語名・英略称（nameEnFormerSchools）は Wikipedia による（公式サイトに英語ページなし）。
 //   - 旧都立工業高専の開校時（1962）の学科構成。機械工学科・電気工学科は昭和48年「電気工学科1学級増設」等から存在が分かるが、開校時からかは未確認。
 //     工業化学科など他に学科があったかも未確認（あれば系統が足りない）。
 //   - 旧都立工業高専の 生産システム工学科・電子情報工学科 の設置年。公式沿革は平成8年「新学科開設」とだけ書く（学科名なし）。Wikipedia は1996年設置。
@@ -33,10 +34,63 @@ window.KOSEN_SCHOOLS.tokyosangyo = {
     { name: "東京都立工業高等専門学校", short: "都立工業高専", from: 1962, to: 2005 },
     { name: "東京都立航空工業高等専門学校", short: "都立航空高専", from: 1962, to: 2005 }
   ],
+  // 学校紹介（出典: 公式サイト「沿革」（旧2校を含む歴代校長）、校長挨拶、教育研究情報「学生の状況」、トップページ（同窓会リンク・英語名）、大空会ページ）
+  nameEn: "Tokyo Metropolitan College of Industrial Technology",   // 公式サイトのフッター表記（英語ページはない）
+  abbrEn: "TMCIT",                                                  // 公式SNSアカウント名（YouTube TMCITPR、Instagram tmcit_official、X SangikosenTmcit）での使用
+  // 旧2校の英語名は公式サイトにないので Wikipedia による（verified: false）
+  nameEnFormerSchools: [
+    { school: "都立工業高専", nameEn: "Tokyo Metropolitan College of Technology", abbrEn: "TMCT", verified: false },
+    { school: "都立航空高専", nameEn: "Tokyo Metropolitan College of Aeronautical Engineering", abbrEn: "TMCAE", verified: false }
+  ],
+  // motto: 公式サイトに校訓の記載なし（「使命 教育理念 学習・教育到達目標」のみ）
+  // 歴代校長は公式沿革に就任日のみあるので、to は次の校長の就任月の前月。旧2校は平成22年3月閉校。
+  // 都立航空高専の昭和47年4月1日〜8月31日の校長代理 奥村正夫は入れていない。
+  principals: [
+    { name: "藤田安彦", from: "2006-04", to: "2008-03" },
+    { name: "荒金善裕", from: "2008-04", to: "2014-03" },
+    { name: "田原正夫", from: "2014-04", to: "2020-03" },
+    { name: "渡辺和人", from: "2020-04", to: "2022-03" },
+    { name: "𠮷澤昌純", from: "2022-04", to: "2026-03" },
+    { name: "柴﨑年彦", from: "2026-04", to: null },
+    { school: "都立工業高専", name: "下坂實", from: "1962-04", to: "1970-03" },
+    { school: "都立工業高専", name: "高本信次郎", from: "1970-04", to: "1973-03" },
+    { school: "都立工業高専", name: "八田龍太郎", from: "1973-04", to: "1979-03" },
+    { school: "都立工業高専", name: "杉原猪佐雄", from: "1979-04", to: "1988-03" },
+    { school: "都立工業高専", name: "加藤宏", from: "1988-04", to: "1991-03" },
+    { school: "都立工業高専", name: "飛田満彦", from: "1991-04", to: "1994-03" },
+    { school: "都立工業高専", name: "吉川幸宏", from: "1994-04", to: "1999-03" },
+    { school: "都立工業高専", name: "坂本守義", from: "1999-04", to: "2002-03" },
+    { school: "都立工業高専", name: "西村尚", from: "2002-04", to: "2004-03" },
+    { school: "都立工業高専", name: "藤田安彦", from: "2004-04", to: "2008-03" },
+    { school: "都立工業高専", name: "荒金善裕", from: "2008-04", to: "2010-03" },
+    { school: "都立航空高専", name: "徳丸芳男", from: "1962-04", to: "1965-03" },
+    { school: "都立航空高専", name: "辻田正巳", from: "1965-04", to: "1972-03" },
+    { school: "都立航空高専", name: "高月龍男", from: "1972-09", to: "1982-03" },
+    { school: "都立航空高専", name: "佐野元", from: "1982-04", to: "1988-03" },
+    { school: "都立航空高専", name: "米満澄", from: "1988-04", to: "1991-03" },
+    { school: "都立航空高専", name: "布施正", from: "1991-04", to: "1993-03" },
+    { school: "都立航空高専", name: "山口重雄", from: "1993-04", to: "1996-03" },
+    { school: "都立航空高専", name: "久米潔", from: "1996-04", to: "1998-03" },
+    { school: "都立航空高専", name: "羽生隆昭", from: "1998-04", to: "2000-03" },
+    { school: "都立航空高専", name: "久保謙一", from: "2000-04", to: "2002-03" },
+    { school: "都立航空高専", name: "島田一雄", from: "2002-04", to: "2005-03" },
+    { school: "都立航空高専", name: "長浜邦雄", from: "2005-04", to: "2008-03" },
+    { school: "都立航空高専", name: "荒金善裕", from: "2008-04", to: "2010-03" }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1584, female: 220, asOf: "2026-05-01" },   // 本科計（教育研究情報「学生の状況」）
+  // dorms: 学生寮は公式サイトで確認できず（都立航空高専は寮なし）。書いていない
+  // 同窓会はキャンパスごとに2つ。品川キャンパスは同窓鮫洲会（独自サイト）、荒川キャンパスは大空会（公式サイト内 https://www.metro-cit.ac.jp/oozora.html 、工事中）
+  alumni: [
+    { name: "同窓鮫洲会（品川キャンパス）", url: "http://samezu.com/", school: "都立工業高専" },
+    { name: "大空会（荒川キャンパス）", url: "https://www.metro-cit.ac.jp/oozora.html", school: "都立航空高専" }
+  ],
+  // supporters: 協力会・振興会にあたる会は公式サイトで見つからなかった（寄附のお願いのみ）
   links: [
     { label: "公式サイト", url: "https://www.metro-cit.ac.jp/" },
     { label: "沿革", url: "https://www.metro-cit.ac.jp/information/history.html" },
-    { label: "本科・専攻科案内", url: "https://www.metro-cit.ac.jp/major/index.html" }
+    { label: "本科・専攻科案内", url: "https://www.metro-cit.ac.jp/major/index.html" },
+    { label: "教職員一覧", url: "https://www.metro-cit.ac.jp/education/teacher02.html" }
   ],
   sources: [
     { label: "東京都立産業技術高等専門学校 沿革（公式サイト）", url: "https://www.metro-cit.ac.jp/information/history.html" },
@@ -48,7 +102,10 @@ window.KOSEN_SCHOOLS.tokyosangyo = {
     { label: "文部科学省 平成18年度開設予定高等専門学校一覧", url: "https://www.mext.go.jp/b_menu/shingi/daigaku/toushin/06022705.htm" },
     { label: "東京都立航空工業高等専門学校 機関別認証評価（試行的評価）評価報告書（大学評価・学位授与機構, 2005）", url: "https://www.niad.ac.jp/sub_hyouka/ninsyou/hyoukahou/toritukoukuu.pdf" },
     { label: "Wikipedia 東京都立工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
-    { label: "Wikipedia 東京都立航空工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E8%88%AA%E7%A9%BA%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 東京都立航空工業高等専門学校", url: "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E8%88%AA%E7%A9%BA%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "都立産技高専 校長挨拶（公式サイト）", url: "https://www.metro-cit.ac.jp/information/message.html" },
+    { label: "都立産技高専 学生の状況（公式サイト）", url: "https://www.metro-cit.ac.jp/page_00842.html" },
+    { label: "都立産技高専 大空会（荒川キャンパス同窓会、公式サイト）", url: "https://www.metro-cit.ac.jp/oozora.html" }
   ],
   lineages: [
     // ---- 旧 東京都立工業高等専門学校（品川） ----

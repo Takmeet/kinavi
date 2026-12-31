@@ -15,14 +15,46 @@ window.KOSEN_SCHOOLS.kisarazu = {
   type: "国立",
   pref: "千葉県",
   founded: 1967,
+  // 学校紹介（出典: 公式サイト 校長挨拶「歴代校長一覧」・学生寮・同窓会・技術振興交流会、英語ページ History）
+  // 学生数は公式の学校要覧2026・教育情報PDFが文字情報を持たないPDFで読み取れず、未記入
+  nameEn: "National Institute of Technology, Kisarazu College",
+  nameEnFormer: "Kisarazu National College of Technology",
+  abbrEn: "KNCT",
+  principals: [
+    { name: "村上成一", from: "1967-06", to: "1973-06" },
+    { name: "渡辺哲利", from: "1973-07", to: "1979-06" },
+    { name: "西田亀久夫", from: "1979-06", to: "1985-04" },
+    { name: "関根太郎", from: "1985-04", to: "1988-03" },
+    { name: "高野文雄", from: "1988-04", to: "1991-06" },
+    { name: "宮野禮一", from: "1991-07", to: "1995-03" },
+    { name: "山田勝兵", from: "1995-04", to: "2000-06" },
+    { name: "北尾美成", from: "2000-07", to: "2002-07" },
+    { name: "小田島章", from: "2002-08", to: "2005-03" },
+    { name: "河上恭雄", from: "2005-04", to: "2010-03" },
+    { name: "工藤敏夫", from: "2010-04", to: "2014-03" },
+    { name: "前野一夫", from: "2014-04", to: "2018-03" },
+    { name: "佐久間研二", from: "2018-04", to: "2022-03" },
+    { name: "山﨑誠", from: "2022-04", to: "2024-03" },
+    { name: "先村律雄", from: "2024-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  dorms: ["雄峰寮", "なのはな寮", "国際寮"],   // 雄峰寮（男子）、なのはな寮（女子）、国際寮（令和4年開設、固有名なし）
+  alumni: { name: "木更津高専同窓会", url: "https://www.kisarazu.ac.jp/shinro/dsk/" },   // 公式ページの呼び方「木更津高専の同窓会」。正式名は公式に記載なし
+  supporters: { name: "木更津高専技術振興交流会", url: "https://www.kisarazu.ac.jp/techno/gsk/" },
   links: [
     { label: "公式サイト", url: "https://www.kisarazu.ac.jp/" },
     { label: "沿革", url: "https://www.kisarazu.ac.jp/gaiyo/enkaku/" },
-    { label: "学科一覧", url: "https://www.kisarazu.ac.jp/gaiyo/gakka-list/" }
+    { label: "学科一覧", url: "https://www.kisarazu.ac.jp/gaiyo/gakka-list/" },
+    { label: "教職員一覧", url: "https://www.kisarazu.ac.jp/gaiyo/gakka-list/" }   // 全校の教員一覧ページはなく、学科ごとの「教員と研究室」への入口
   ],
   sources: [
     { label: "木更津工業高等専門学校 沿革（公式サイト）", url: "https://www.kisarazu.ac.jp/gaiyo/enkaku/" },
-    { label: "木更津高専 学科一覧（公式サイト）", url: "https://www.kisarazu.ac.jp/gaiyo/gakka-list/" }
+    { label: "木更津高専 学科一覧（公式サイト）", url: "https://www.kisarazu.ac.jp/gaiyo/gakka-list/" },
+    { label: "木更津高専 校長挨拶・歴代校長一覧（公式サイト）", url: "https://www.kisarazu.ac.jp/gaiyo/principa/" },
+    { label: "木更津高専 History of Kisarazu KOSEN（公式英語ページ）", url: "https://www.kisarazu.ac.jp/en/about/history/" },
+    { label: "木更津高専 学生寮（公式サイト）", url: "https://www.kisarazu.ac.jp/schoollife/ryou/" },
+    { label: "木更津高専 同窓会（公式サイト）", url: "https://www.kisarazu.ac.jp/shinro/dsk/" },
+    { label: "木更津高専技術振興交流会（公式サイト）", url: "https://www.kisarazu.ac.jp/techno/gsk/" }
   ],
   lineages: [
     {

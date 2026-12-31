@@ -18,16 +18,46 @@ window.KOSEN_SCHOOLS.ibaraki = {
   type: "国立",
   pref: "茨城県",
   founded: 1964,
+  // 学校紹介（出典: 公式サイト 英語ページ・校長メッセージ・校章・校歌・沿革・組織「学生定員及び現員」・学寮、同窓会サイト）
+  nameEn: "National Institute of Technology (KOSEN), Ibaraki College",
+  // 歴代校長（公式沿革の就任記事から。to は次代の就任月）。第12代の退任と第13代の就任月は公式沿革にまだなく、
+  // 第12代 鈴木秋弘 が令和8年4月1日に長岡高専校長に就任したこと（長岡高専公式）からの推定
+  principals: [
+    { name: "真野克己", from: "1964-04", to: "1974-04" },
+    { name: "千早正", from: "1974-04", to: "1978-03" },
+    { name: "一色貞文", from: "1978-03", to: "1984-04" },
+    { name: "澤田徹", from: "1984-04", to: "1991-04" },
+    { name: "中村賢二郎", from: "1991-04", to: "1996-07" },
+    { name: "木村直", from: "1996-07", to: "2001-04" },
+    { name: "鈴木伸一", from: "2001-04", to: "2006-04" },
+    { name: "角田幸紀", from: "2006-04", to: "2011-04" },
+    { name: "日下部治", from: "2011-04", to: "2016-04" },
+    { name: "喜多英治", from: "2016-04", to: "2020-04" },
+    { name: "米倉達広", from: "2020-04", to: "2023-04" },
+    { name: "鈴木秋弘", from: "2023-04", to: "2026-04", verified: false },
+    { name: "伊藤彰則", from: "2026-04", to: null, verified: false }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1031, female: 213, asOf: "2026-05-01" },
+  dorms: ["有朋寮"],   // 棟は 新友館・西友館（男子）、紫峰館・北友館（女子）、虹友館（国際寮）
+  alumni: { name: "茨城工業高等専門学校同窓会（茨香会）", url: "http://www.ibakosen-doso.jp/" },
   links: [
     { label: "公式サイト", url: "https://www.ibaraki-ct.ac.jp/" },
     { label: "沿革", url: "https://www.ibaraki-ct.ac.jp/about/history/index.html" },
-    { label: "国際創造工学科", url: "https://www.ibaraki-ct.ac.jp/department/creative_engineering/index.html" }
+    { label: "国際創造工学科", url: "https://www.ibaraki-ct.ac.jp/department/creative_engineering/index.html" },
+    { label: "教職員一覧", url: "https://www.ibaraki-ct.ac.jp/department/teacher/index.html" }
   ],
   sources: [
     { label: "茨城工業高等専門学校 校章・校歌・沿革（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/about/history/index.html" },
     { label: "茨城高専 国際創造工学科（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/department/creative_engineering/index.html" },
     { label: "茨城高専 機械・制御系（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/department/creative_engineering/mechanical/index.html" },
-    { label: "Wikipedia 茨城工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E8%8C%A8%E5%9F%8E%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 茨城工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E8%8C%A8%E5%9F%8E%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "茨城高専 校長メッセージ（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/about/message/index.html" },
+    { label: "茨城高専 学生定員及び現員 令和8年5月1日現在（公式PDF）", url: "https://www.ibaraki-ct.ac.jp/about/organization/pdf/r8_capacity.pdf" },
+    { label: "茨城高専 学寮（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/admission/dormitory/index.html" },
+    { label: "茨城高専 English（公式サイト）", url: "https://www.ibaraki-ct.ac.jp/en/index.html" },
+    { label: "茨城工業高等専門学校同窓会 茨香会", url: "http://www.ibakosen-doso.jp/" },
+    { label: "長岡高専 歴代校長（公式サイト。鈴木秋弘の令和8年4月就任）", url: "https://www.nagaoka-ct.ac.jp/college-info/successive/" }
   ],
   lineages: [
     {

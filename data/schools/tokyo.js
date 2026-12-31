@@ -18,18 +18,38 @@ window.KOSEN_SCHOOLS.tokyo = {
   type: "国立",
   pref: "東京都",
   founded: 1965,
+  // 学校紹介（出典: 公式サイト 本校について・校長メッセージ・創立50周年記念事業・学生寮・東京高専技術懇談会、学校案内2027「各学科定員及び現員」「同窓会」）
+  // 初代校長 岡俊平 の退任年月、現校長 樋口聰 の就任年月は公式サイトに記載がない（2023年9月の公式ニュースでは谷合校長、2024年12月の公開資料では樋口校長）
+  nameEn: "National Institute of Technology, Tokyo College",
+  principals: [
+    { name: "岡俊平", from: "1965-04" },
+    { name: "樋口聰", from: "2024-04", to: null, verified: false }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1036, asOf: "2026-04", note: "学校案内2027（2026年5月発行）掲載。基準日の記載なし" },
+  // 学生寮は第1〜第3寄宿舎・国際寮で固有名がない
+  alumni: { name: "東京工業高等専門学校同窓会", url: "https://dosokai.ne.jp/tnct/" },
+  supporters: { name: "一般社団法人東京高専技術懇談会", url: "http://www.gizyutsucon.com/" },
   links: [
     { label: "公式サイト", url: "https://www.tokyo-ct.ac.jp/" },
     { label: "沿革", url: "https://www.tokyo-ct.ac.jp/school_summary/evolution/" },
     { label: "学科等改組（令和9年度）", url: "https://www.tokyo-ct.ac.jp/school_summary/newcurriculum/" },
-    { label: "学科・専攻科", url: "https://www.tokyo-ct.ac.jp/department/" }
+    { label: "学科・専攻科", url: "https://www.tokyo-ct.ac.jp/department/" },
+    { label: "教職員一覧", url: "https://www.tokyo-ct.ac.jp/school_summary/20181002-2/" }
   ],
   sources: [
     { label: "東京工業高等専門学校 沿革（公式サイト）", url: "https://www.tokyo-ct.ac.jp/school_summary/evolution/" },
     { label: "東京高専 学科等改組（公式サイト）", url: "https://www.tokyo-ct.ac.jp/school_summary/newcurriculum/" },
     { label: "東京高専 学科等改組 案内図（公式PDF）", url: "https://www.tokyo-ct.ac.jp/wp-content/uploads/2026/09/R09kaiso3.pdf" },
     { label: "東京高専 学科設置等に関する情報の公表（公式サイト）", url: "https://www.tokyo-ct.ac.jp/school_summary/newcurriculum/department_establish/" },
-    { label: "Wikipedia 東京工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 東京工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "東京高専 本校について（公式サイト）", url: "https://www.tokyo-ct.ac.jp/school_summary/about_school/" },
+    { label: "東京高専 校長メッセージ（公式サイト）", url: "https://www.tokyo-ct.ac.jp/school_summary/head_teacher/" },
+    { label: "東京高専 創立50周年記念事業・校長式辞（公式サイト。初代校長 岡俊平）", url: "https://www.tokyo-ct.ac.jp/school_summary/50th_aniversary/" },
+    { label: "東京高専 学校案内2027（公式PDF。各学科定員及び現員・同窓会・技術懇談会）", url: "https://www.tokyo-ct.ac.jp/wp-content/uploads/2026/05/tokyokosen2027_0508.pdf" },
+    { label: "東京高専 学生寮（公式サイト）", url: "https://www.tokyo-ct.ac.jp/student_life/students_domitory/" },
+    { label: "東京工業高等専門学校同窓会", url: "https://dosokai.ne.jp/tnct/" },
+    { label: "東京高専 一般社団法人東京高専技術懇談会（公式サイト）", url: "https://www.tokyo-ct.ac.jp/industry_university_cooperation/round_table_conference/" }
   ],
   lineages: [
     {

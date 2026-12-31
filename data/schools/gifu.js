@@ -10,13 +10,41 @@ window.KOSEN_SCHOOLS.gifu = {
   type: "国立",
   pref: "岐阜県",
   founded: 1963,
+  nameEn: "National Institute of Technology (KOSEN), Gifu College",   // 学校要覧2026・公式サイト英語ページ
+  nameEnFormer: "Gifu National College of Technology",               // 高専機構化前の英語名。公式サイト英語版 College Bulletin の沿革で確認
+  // 歴代校長（出典: 公式サイト「沿革」。退任月は後任の就任月で揃えた）。from/to は "YYYY-MM"、to が null なら現職
+  principals: [
+    { name: "飯沼弘司", from: "1963-04", to: "1978-04" },
+    { name: "古屋善正", from: "1978-04", to: "1984-04" },
+    { name: "脇田仁", from: "1984-04", to: "1991-04" },
+    { name: "沖津昭慶", from: "1991-04", to: "1998-04" },
+    { name: "小﨑正光", from: "1998-04", to: "2006-04" },
+    { name: "榊原建樹", from: "2006-04", to: "2011-04" },
+    { name: "北田敏廣", from: "2011-04", to: "2016-04" },
+    { name: "伊藤義人", from: "2016-04", to: "2021-04" },
+    { name: "伊津野真一", from: "2021-04", to: "2025-04" },
+    { name: "大塚友彦", from: "2025-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1054, female: 275, asOf: "2026-04-01" },   // 本科。公式サイト「学生の定員および現員」（令和8年4月1日現在）
+  dorms: ["雄志寮"],
+  alumni: { name: "若鮎会（岐阜工業高等専門学校同窓会）", url: "https://www.wakaayu.org/" },
+  supporters: { name: "岐阜工業高等専門学校地域連携協力会", url: "https://www.gifu-nct.ac.jp/cooperative/" },
   links: [
     { label: "公式サイト", url: "https://www.gifu-nct.ac.jp/" },
     { label: "沿革", url: "https://www.gifu-nct.ac.jp/about/history/" },
-    { label: "学校要覧", url: "https://www.gifu-nct.ac.jp/about/outline/" }
+    { label: "学校要覧", url: "https://www.gifu-nct.ac.jp/about/outline/" },
+    { label: "教職員一覧", url: "https://www.gifu-nct.ac.jp/research/teachers/" }
   ],
   sources: [
-    { label: "岐阜工業高等専門学校 沿革（公式サイト）", url: "https://www.gifu-nct.ac.jp/about/history/" }
+    { label: "岐阜工業高等専門学校 沿革（公式サイト）", url: "https://www.gifu-nct.ac.jp/about/history/" },
+    { label: "岐阜工業高等専門学校 校長からのメッセージ（公式サイト）", url: "https://www.gifu-nct.ac.jp/about/message/" },
+    { label: "岐阜工業高等専門学校 学生の定員および現員（公式サイト）", url: "https://www.gifu-nct.ac.jp/about/capacity/" },
+    { label: "岐阜工業高等専門学校 学生寮「雄志寮」（公式サイト）", url: "https://www.gifu-nct.ac.jp/ryou/" },
+    { label: "岐阜工業高等専門学校 卒業生の方へ（公式サイト、同窓会「若鮎会」リンク）", url: "https://www.gifu-nct.ac.jp/graduate/" },
+    { label: "岐阜工業高等専門学校地域連携協力会（公式サイト）", url: "https://www.gifu-nct.ac.jp/cooperative/" },
+    { label: "岐阜工業高等専門学校 令和8年度学校要覧（公式サイト）", url: "https://www.gifu-nct.ac.jp/about/outline/youran2026_J.pdf" },
+    { label: "National Institute of Technology, Gifu College — College Bulletin（公式サイト英語版、旧英語名の確認）", url: "https://www.gifu-nct.ac.jp/eng/bulletin.pdf" }
   ],
   lineages: [
     {

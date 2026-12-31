@@ -14,14 +14,48 @@ window.KOSEN_SCHOOLS.hachinohe = {
   type: "国立",
   pref: "青森県",
   founded: 1963,
+  nameEn: "National Institute of Technology (KOSEN), Hachinohe College",
+  nameEnFormer: "Hachinohe National College of Technology",
+  abbrEn: "HNCT",
+  motto: "誠実 進取 協調",
+  // 歴代校長は学校要覧2026「歴代校長」から。事務取扱（名取雅雄 1971-03、鈴木幸三 1971-04〜05、佐藤勝俊 2006-04-01）は入れていない
+  principals: [
+    { name: "小出義雄", from: "1963-04", to: "1971-03" },
+    { name: "重倉珉祐", from: "1971-06", to: "1980-03" },
+    { name: "玉手統", from: "1980-04", to: "1988-03" },
+    { name: "穴山武", from: "1988-04", to: "1994-03" },
+    { name: "永井伸樹", from: "1994-04", to: "2000-03" },
+    { name: "柳沢栄司", from: "2000-04", to: "2006-03" },
+    { name: "井口泰孝", from: "2006-04", to: "2011-03" },
+    { name: "岡田益男", from: "2011-04", to: "2017-03" },
+    { name: "圓山重直", from: "2017-04", to: "2023-03" },
+    { name: "土屋範芳", from: "2023-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 777, female: 225, asOf: "2026-04-01" },
+  dorms: ["北辰寮"],
+  alumni: { name: "八戸高専同窓会「北辰会」", url: "https://www.hachinohe-ct-dsk.jp/" },
+  supporters: { name: "八戸工業高等専門学校産業技術振興会" },
   links: [
     { label: "公式サイト", url: "https://www.hachinohe-ct.ac.jp/" },
     { label: "沿革（学校案内・概要）", url: "https://www.hachinohe-ct.ac.jp/schoolguide/index.php" },
-    { label: "学科・コース", url: "https://www.hachinohe-ct.ac.jp/subjects/index.php" }
+    { label: "学科・コース", url: "https://www.hachinohe-ct.ac.jp/subjects/index.php" },
+    { label: "教職員一覧", url: "https://www.hachinohe-ct.ac.jp/seeds/course/index.php" }
   ],
   sources: [
     { label: "八戸工業高等専門学校 学校案内・概要（公式サイト）", url: "https://www.hachinohe-ct.ac.jp/schoolguide/index.php" },
-    { label: "八戸工業高等専門学校 学科・コース（公式サイト）", url: "https://www.hachinohe-ct.ac.jp/subjects/index.php" }
+    { label: "八戸工業高等専門学校 学科・コース（公式サイト）", url: "https://www.hachinohe-ct.ac.jp/subjects/index.php" },
+    { label: "八戸高専 学校要覧2026 COLLEGE BULLETIN 2026（歴代校長・学生数・英語名）", url: "https://www.hachinohe-ct.ac.jp/schoolguide/upload/docs/college-bulletin2026.pdf" },
+    { label: "八戸高専 教育情報の公表「学生」令和8年4月1日現在（本科現員）", url: "https://www.hachinohe-ct.ac.jp/disclosure/educational-information/docs/students-r08.pdf" },
+    { label: "八戸高専 校長挨拶（現職校長）", url: "https://www.hachinohe-ct.ac.jp/schoolguide/greeting.php" },
+    { label: "八戸高専 学寮（北辰寮）", url: "https://www.hachinohe-ct.ac.jp/schoollife/dormitory/index.php" },
+    { label: "八戸高専同窓会「北辰会」", url: "https://www.hachinohe-ct-dsk.jp/" },
+    { label: "八戸高専 English（現在の英語名）", url: "https://www.hachinohe-ct.ac.jp/en/index.html" },
+    { label: "八戸高専 創立50周年記念事業サイト（伝統的英語名 Hachinohe National College of Technology）", url: "https://www.hachinohe-ct.ac.jp/50th/" },
+    { label: "八戸工業高等専門学校紀要 第49号（Hachinohe National College of Technology (HNCT) の表記）", url: "https://www.jstage.jst.go.jp/article/hnctech/49/0/49_KJ00009611999/_article/-char/ja" },
+    { label: "八戸高専 沿革（平成5年6月17日 八戸工業高等専門学校産業技術振興会が発足）", url: "https://www.hachinohe-ct.ac.jp/schoolguide/history.php" },
+    { label: "八戸高専 地域テクノセンター報 第34号（令和6年度 八戸工業高等専門学校産業技術振興会事業）", url: "https://www.hachinohe-ct.ac.jp/facilities/technocenter/upload/docs/technocenter034-20251216.pdf" },
+    { label: "八戸高専 シーズ集 コース／教員一覧（公式サイト）", url: "https://www.hachinohe-ct.ac.jp/seeds/course/index.php" }
   ],
   lineages: [
     {

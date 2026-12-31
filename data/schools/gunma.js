@@ -14,14 +14,40 @@ window.KOSEN_SCHOOLS.gunma = {
   type: "国立",
   pref: "群馬県",
   founded: 1962,
+  // 学校紹介（出典: 令和8年度学校要覧「歴代校長」「学科の在学生数」「沿革（英文）」、公式サイト 校長メッセージ・学生寮・群嶺テクノ懇話会）
+  nameEn: "National Institute of Technology (KOSEN), Gunma College",
+  nameEnFormer: "Gunma National College of Technology",
+  principals: [
+    { name: "下田功", from: "1962-04", to: "1977-03" },
+    { name: "安保英司", from: "1977-04", to: "1984-03" },
+    { name: "林博男", from: "1984-04", to: "1992-03" },
+    { name: "桑形昭正", from: "1992-04", to: "2000-03" },
+    { name: "吉澤晴行", from: "2000-04", to: "2004-08" },
+    { name: "本間清", from: "2004-09", to: "2010-03" },
+    { name: "竹本廣文", from: "2010-04", to: "2013-03" },
+    { name: "西尾典眞", from: "2013-04", to: "2017-03" },
+    { name: "山㟢誠", from: "2017-04", to: "2022-03" },
+    { name: "三谷卓也", from: "2022-04", to: "2025-03" },
+    { name: "大金伸光", from: "2025-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1042, female: 253, asOf: "2026-04-01" },
+  dorms: ["鴻志寮", "藤寮"],   // 鴻志寮（男子、北寮・中寮・南寮の3棟）、藤寮（女子）
+  // 同窓会は公式サイト・学校要覧に記載が見つからない
+  supporters: { name: "群嶺テクノ懇話会", url: "https://www.gunma-ct.ac.jp/collaboration/gunrei/" },
   links: [
     { label: "公式サイト", url: "https://www.gunma-ct.ac.jp/" },
     { label: "沿革", url: "https://www.gunma-ct.ac.jp/school_info/history/" },
-    { label: "学科・専攻科", url: "https://www.gunma-ct.ac.jp/departments/" }
+    { label: "学科・専攻科", url: "https://www.gunma-ct.ac.jp/departments/" },
+    { label: "教職員一覧", url: "https://www.gunma-ct.ac.jp/departments/teacher/" }
   ],
   sources: [
     { label: "群馬工業高等専門学校 設置の経緯・沿革（公式サイト）", url: "https://www.gunma-ct.ac.jp/school_info/history/" },
-    { label: "群馬高専 学科・専攻科（公式サイト）", url: "https://www.gunma-ct.ac.jp/departments/" }
+    { label: "群馬高専 学科・専攻科（公式サイト）", url: "https://www.gunma-ct.ac.jp/departments/" },
+    { label: "群馬高専 令和8年度学校要覧（公式PDF）", url: "https://www.gunma-ct.ac.jp/cms/wp-content/uploads/2026/07/yoran2026.pdf" },
+    { label: "群馬高専 校長メッセージ（公式サイト）", url: "https://www.gunma-ct.ac.jp/school_info/message/" },
+    { label: "群馬高専 学生寮（公式サイト）", url: "https://www.gunma-ct.ac.jp/facility_info/dormitory/" },
+    { label: "群嶺テクノ懇話会（公式サイト）", url: "https://www.gunma-ct.ac.jp/collaboration/gunrei/" }
   ],
   lineages: [
     {

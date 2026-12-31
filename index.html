@@ -20,6 +20,14 @@
 </header>
 
 <main class="wrap">
+  <section class="card school-pick" id="school-field">
+    <label for="school">あなたの高専</label>
+    <select id="school"></select>
+  </section>
+  <details class="card school-card" id="school-card" open>
+    <summary id="school-summary"></summary>
+    <div id="school-body"></div>
+  </details>
   <section class="card input-card" aria-labelledby="input-heading">
     <button type="button" class="ghost clear-btn" id="clear" aria-label="入力情報をクリア">クリア</button>
     <h2 id="input-heading" class="visually-hidden">入力</h2>
@@ -52,10 +60,6 @@
       </div>
 
       <div class="grid-2">
-        <div class="field" id="school-field">
-          <label for="school">高専</label>
-          <select id="school"></select>
-        </div>
         <div class="field">
           <label for="dept" id="dept-label">学科（入学したときの名前）</label>
           <select id="dept"></select>
@@ -111,6 +115,12 @@
   <div class="panel" id="panel-compare" role="tabpanel" hidden>
     <section class="card compare" aria-labelledby="cmp-heading">
       <div class="head-row"><h2 id="cmp-heading">先輩・後輩と比べる</h2><button type="button" class="ghost clear-btn" id="p-clear" aria-label="相手の入力情報をクリア">クリア</button></div>
+      <div class="grid-2" id="p-school-field">
+        <div class="field">
+          <label for="p-school">相手の高専</label>
+          <select id="p-school"></select>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="field">
           <span class="label">相手の入力情報</span>
@@ -138,10 +148,6 @@
         </div>
       </div>
       <div class="grid-2">
-        <div class="field" id="p-school-field">
-          <label for="p-school">相手の高専</label>
-          <select id="p-school"></select>
-        </div>
         <div class="field">
           <label for="p-dept" id="p-dept-label">相手の学科（入学したときの名前）</label>
           <select id="p-dept"></select>

@@ -21,11 +21,36 @@ window.KOSEN_SCHOOLS.nagano = {
   type: "国立",
   pref: "長野県",
   founded: 1963,
+  // 学校紹介（出典: 公式サイト 校歌・校章・ロゴマーク・沿革（校長の就任・退官記事）、English、学生の定員/現員PDF、学生寮、校長からのメッセージ、技術振興会・同窓会サイト）
+  // 校長事務取扱（掘込泰雄 1992-04、堀内征治 2002-12〜2003-02）は principals に入れていない
+  nameEn: "National Institute of Technology (KOSEN), Nagano College",
+  principals: [
+    { name: "美作小一郎", from: "1963-04", to: "1970-09" },
+    { name: "森本彌三八", from: "1970-10", to: "1979-04" },
+    { name: "林傅一郎", from: "1979-04", to: "1984-03" },
+    { name: "一志淑夫", from: "1984-04", to: "1992-03" },
+    { name: "森粛", from: "1992-04", to: "1997-03" },
+    { name: "浅黄谷剛寛", from: "1997-04", to: "2001-07" },
+    { name: "鈴木宏", from: "2001-07", to: "2002-12" },
+    { name: "井上明俊", from: "2003-03", to: "2006-03" },
+    { name: "大島有史", from: "2006-04", to: "2012-03" },
+    { name: "黒田孝春", from: "2012-04", to: "2016-03" },
+    { name: "石原祐志", from: "2016-04", to: "2019-03" },
+    { name: "土居信数", from: "2019-04", to: "2022-03" },
+    { name: "江﨑尚和", from: "2022-04", to: "2025-03" },
+    { name: "早瀬伸樹", from: "2025-04", to: null }
+  ],
+  principalsAsOf: "2026-12",
+  students: { total: 1022, asOf: "2026-04", note: "工学科1,015人＋旧5学科在籍者7人。女子数の記載なし" },
+  dorms: ["雄風寮", "清風寮"],   // 雄風寮（男子）、清風寮（女子）。国際寮は英文要覧で Ōfu-ryo（和名は公式サイトで未確認）
+  alumni: { name: "長野高専同窓会", url: "https://nnct-doso.net/" },
+  supporters: { name: "長野高専技術振興会", url: "https://www.tech-kosen.jp/" },
   links: [
     { label: "公式サイト", url: "https://www.nagano-nct.ac.jp/" },
     { label: "沿革", url: "https://www.nagano-nct.ac.jp/guide/symbol" },
     { label: "工学科", url: "https://www.nagano-nct.ac.jp/course/engineering" },
-    { label: "既存5学科（令和3年度以前入学生）", url: "https://www.nagano-nct.ac.jp/course/old" }
+    { label: "既存5学科（令和3年度以前入学生）", url: "https://www.nagano-nct.ac.jp/course/old" },
+    { label: "教職員一覧", url: "https://www.nagano-nct.ac.jp/course/teachers" }
   ],
   sources: [
     { label: "長野工業高等専門学校 校歌・校章・ロゴマーク・沿革（公式サイト）", url: "https://www.nagano-nct.ac.jp/guide/symbol" },
@@ -35,7 +60,13 @@ window.KOSEN_SCHOOLS.nagano = {
     { label: "長野高専 情報エレクトロニクス系（公式サイト）", url: "https://www.nagano-nct.ac.jp/course/ie" },
     { label: "長野高専 都市デザイン系（公式サイト）", url: "https://www.nagano-nct.ac.jp/course/ce" },
     { label: "長野高専 学生の定員／現員（公式サイト）", url: "https://www.nagano-nct.ac.jp/guide/capa" },
-    { label: "Wikipedia 長野工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E9%95%B7%E9%87%8E%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" }
+    { label: "Wikipedia 長野工業高等専門学校（補助）", url: "https://ja.wikipedia.org/wiki/%E9%95%B7%E9%87%8E%E5%B7%A5%E6%A5%AD%E9%AB%98%E7%AD%89%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1" },
+    { label: "長野高専 English（公式サイト）", url: "https://www.nagano-nct.ac.jp/english" },
+    { label: "長野高専 学生の定員/現員 令和8年4月現在（公式PDF）", url: "https://www.nagano-nct.ac.jp/hubfs/capacity260427-2.pdf" },
+    { label: "長野高専 学生寮（公式サイト）", url: "https://www.nagano-nct.ac.jp/guide/sup/dormitory" },
+    { label: "長野高専 校長からのメッセージ（公式サイト）", url: "https://www.nagano-nct.ac.jp/guide/preg" },
+    { label: "長野高専同窓会", url: "https://nnct-doso.net/" },
+    { label: "長野高専技術振興会", url: "https://www.tech-kosen.jp/" }
   ],
   lineages: [
     {
